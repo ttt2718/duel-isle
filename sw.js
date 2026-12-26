@@ -1,4 +1,4 @@
-const cache="duel-6d94b426ebc49ed";
+const cache="duel-fd1e87ed3ee2a38";
 const files=["./","game.js","app.webmanifest","d.png","field-aurora.png","field-caldera.png","field-sakura.png","impact.wav","index.html","logo.svg","meadow.png","tap.wav","ui.css"];
 const version="d273fdaab976";
 const cdnRoot="https://cdn.jsdelivr.net/gh/smogon/sprites@f904579986494f0f9a2c36aa9b7e59f1658c86a5/src/sprites/gen5/";

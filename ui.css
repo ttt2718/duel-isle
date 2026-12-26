@@ -3586,3 +3586,40 @@ dialog.tl-wide {
   min-height: 36px;
   padding: 5px 10px;
 }
+
+/* Global sound control in the page header, arena and music panel. */
+.global-mute,
+.music-quick .global-mute {
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  min-width: 36px;
+  padding: 0;
+  background: #fffcef;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px #14384238;
+}
+.global-mute[aria-pressed="true"] {
+  background: #ffce75;
+  color: #692e12;
+}
+.global-mute[aria-pressed="false"] .cross,
+.global-mute[aria-pressed="true"] .waves {
+  display: none;
+}
+.arena header .battle-tools {
+  justify-self: end;
+  gap: 5px;
+}
+main > header > strong {
+  margin-left: auto;
+}
+@media (max-width: 465px) {
+  .music-volume span { display: none; }
+  main[data-page="home"] .scenery { max-width: 24vw; }
+  main[data-page="home"] .brand { white-space: nowrap; gap: 2px; }
+}
+@media (max-width: 355px) {
+  main[data-page="home"] .brand svg { display: none; }
+  main[data-page="home"] .scenery-tools { gap: 3px; }
+}

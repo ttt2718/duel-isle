@@ -1774,6 +1774,35 @@ main > header {
   gap: 5px;
   align-items: center;
 }
+.music-quick {
+  display: flex;
+  background: #fffcef;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px #14384238;
+}
+.music-quick button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  min-width: 34px;
+  min-height: 34px;
+  gap: 4px;
+  background: transparent;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.music-quick .music-toggle {
+  background: var(--ink);
+  color: var(--lime);
+}
+@media (max-width: 405px) {
+  .music-volume span { display: none; }
+  main[data-page="home"] .scenery { max-width: 26vw; text-overflow: ellipsis; }
+  main[data-page="home"] .brand { font-size: 17px; gap: 2px; white-space: nowrap; }
+  main[data-page="home"] .brand svg { width: 27px; }
+  main[data-page="home"] .coast { padding-inline: 6px; }
+}
 body:not([data-scenery="bay"], [data-scenery="dusk"]) .scenery-tools .coast {
   display: none;
 }

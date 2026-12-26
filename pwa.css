@@ -1,0 +1,101 @@
+#offline-open {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  margin-top: 10px;
+  padding: 7px 12px;
+  border: 1px solid #97c5b5;
+  background: #e4f5ea;
+  color: #155f55;
+  font-size: 14px;
+  border-radius: 10px;
+}
+#offline-open svg {
+  width: 18px;
+  height: 18px;
+}
+#offline-open span {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 500;
+}
+#offline-open[data-ready='true'] span::before {
+  content: '✓ ';
+  font-weight: bold;
+}
+#offline-panel {
+  width: min(calc(100% - 24px), 430px);
+  background: #fffcef;
+  color: #163846;
+}
+#offline-panel section {
+  gap: 14px;
+}
+#offline-panel section > .row:first-child {
+  background: #fffcef;
+}
+#offline-panel p {
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 4px 0 0;
+  color: #44616a;
+}
+#offline-panel button:not(.primary) {
+  padding: 8px 11px;
+  background: #e1f1e7;
+  color: #155f55;
+  font-weight: 700;
+  white-space: nowrap;
+  min-height: 40px;
+}
+#offline-panel button:disabled {
+  opacity: 0.55;
+}
+.isle-install {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.isle-install img {
+  border-radius: 11px;
+}
+.isle-install div {
+  flex: 1;
+}
+.isle-pack {
+  border: 1px solid #97c5b5;
+  background: #edf8ef;
+  padding: 15px;
+  border-radius: 12px;
+}
+#offline-panel progress {
+  width: 100%;
+  height: 10px;
+  display: block;
+  margin: 12px 0 8px;
+  accent-color: #097962;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#offline-panel progress::-webkit-progress-bar {
+  background: #c9e6db;
+}
+#offline-panel progress::-webkit-progress-value {
+  background: #097962;
+}
+#pack-action {
+  width: 100%;
+  margin-top: 14px;
+  min-height: 46px;
+  background: #155f55;
+  color: white;
+  border: 0;
+}
+#offline-panel .isle-tip {
+  margin: 0;
+  border-top: 1px solid #16384620;
+  padding-top: 10px;
+}

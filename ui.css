@@ -509,6 +509,18 @@ input[type="range"] {
   min-height: 32px;
   padding: 5px;
 }
+.preview-foe {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.foe-actions {
+  flex: none;
+  white-space: nowrap;
+}
+.foe-actions .minor {
+  padding: 7px 11px;
+  min-height: 36px;
+}
 .meter {
   background: none;
   font-weight: 600;

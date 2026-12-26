@@ -1,1 +1,18 @@
-{"name":"对战岛 · DUEL ISLE","short_name":"对战岛","start_url":"./","display":"standalone","theme_color":"#e6f5ec","background_color":"#e6f5ec","icons":[{"src":"logo.svg","type":"image/svg+xml","sizes":"any"}]}
+{
+  "id": "./",
+  "lang": "zh-CN",
+  "name": "对战岛 · DUEL ISLE",
+  "short_name": "对战岛",
+  "description": "组建队伍，与本地 AI 对战。下载贴图后可离线游玩。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#e6f5ec",
+  "background_color": "#e6f5ec",
+  "categories": ["games"],
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

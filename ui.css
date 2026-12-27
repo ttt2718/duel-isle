@@ -3623,3 +3623,22 @@ main > header > strong {
   main[data-page="home"] .brand svg { display: none; }
   main[data-page="home"] .scenery-tools { gap: 3px; }
 }
+[data-advice-status] {
+  margin: 0 0 10px;
+  color: #08675f;
+  font-size: 14px;
+  font-weight: 800;
+}
+[data-advice][aria-busy="true"]::before {
+  content: "";
+  display: block;
+  height: 4px;
+  margin-bottom: 12px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #cbe8dc 25%, #148373 50%, #cbe8dc 75%) 0 0 / 220% 100%;
+  animation: advice-scan 1.15s linear infinite;
+}
+@keyframes advice-scan { to { background-position: -180% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-advice][aria-busy="true"]::before { animation: none; }
+}

@@ -3642,3 +3642,35 @@ main > header > strong {
 @media (prefers-reduced-motion: reduce) {
   [data-advice][aria-busy="true"]::before { animation: none; }
 }
+.item-read {
+  background: #eef6ef;
+  border: 1px solid #a5bfb3;
+  border-radius: 12px;
+  padding: 9px 12px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.item-head, .item-chance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.item-head { margin-bottom: 5px; }
+.item-head span {
+  background: #d4ebe2;
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.item-head span, .item-chance b, .item-read summary { color: #08675f; }
+.item-read .item-icon { margin-right: 4px; }
+.item-chance { min-height: 25px; }
+.item-chance b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.item-note { color: #425e5b; font-size: 13px; margin-top: 4px; }
+.item-read summary { padding: 5px 0; cursor: pointer; font-size: 13px; font-weight: 700; }
+[data-item-trials] { color: #425e5b; margin: -4px 1px 10px; font-size: 12px; line-height: 1.5; }

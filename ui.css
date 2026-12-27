@@ -3674,3 +3674,114 @@ main > header > strong {
 .item-note { color: #425e5b; font-size: 13px; margin-top: 4px; }
 .item-read summary { padding: 5px 0; cursor: pointer; font-size: 13px; font-weight: 700; }
 [data-item-trials] { color: #425e5b; margin: -4px 1px 10px; font-size: 12px; line-height: 1.5; }
+
+/* Player-side position history */
+.position-chart {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 13px;
+  padding: 10px 13px;
+  background: linear-gradient(110deg, #163846, #104b4b);
+  color: #fffcf0;
+  border: 1px solid #163846;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  line-height: 1.25;
+  -webkit-text-size-adjust: 100%;
+}
+.position-chart .pc-score {
+  text-align: center;
+  min-width: 75px;
+  padding-right: 12px;
+  border-right: 1px solid #ffffff30;
+}
+.position-chart .pc-score > div {
+  white-space: nowrap;
+  margin-block: 3px;
+}
+.position-chart [data-position-score] {
+  font:
+    800 33px/1.05 'Segoe UI',
+    system-ui,
+    sans-serif;
+  color: #ffd05a;
+  letter-spacing: -1px;
+}
+.position-chart span {
+  color: #c3dfdb;
+  font-size: 12px;
+}
+.position-chart .pc-head,
+.position-chart .pc-axis {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.position-chart [data-position-delta] b {
+  font-size: 13px;
+}
+.position-chart [data-position-delta='up'] b {
+  color: #82f4c9;
+}
+.position-chart [data-position-delta='down'] b {
+  color: #ffb39c;
+}
+.position-chart .pc-plot {
+  position: relative;
+  height: 38px;
+  margin: 8px 5px 7px 22px;
+  color: #7eebcc;
+  border-block: 1px solid #ffffff21;
+}
+.position-chart .pc-plot > svg {
+  display: block;
+  overflow: visible;
+}
+.position-chart .pc-plot > span {
+  position: absolute;
+  display: block;
+  top: 50%;
+  left: -22px;
+  transform: translateY(-50%);
+}
+.position-chart .pc-plot .pc-wait {
+  left: 52%;
+  transform: translate(-50%, -50%);
+  background: #124448;
+  padding: 1px 4px;
+  white-space: nowrap;
+}
+.position-chart .pc-axis {
+  padding-left: 18px;
+}
+@media (max-width: 370px) {
+  .position-chart {
+    padding-inline: 9px;
+    gap: 9px;
+  }
+  .position-chart .pc-score {
+    min-width: 68px;
+    padding-right: 8px;
+  }
+  .position-chart [data-position-score] {
+    font-size: 29px;
+  }
+  .position-chart .pc-axis span,
+  .position-chart .pc-plot > span {
+    font-size: 11px;
+  }
+}
+@media (forced-colors: active) {
+  .position-chart .pc-plot {
+    color: CanvasText;
+  }
+  .position-chart circle {
+    fill: CanvasText;
+  }
+}
+
+#action > .position-chart { margin-bottom: 12px; }

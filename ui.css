@@ -3785,3 +3785,62 @@ main > header > strong {
 }
 
 #action > .position-chart { margin-bottom: 12px; }
+
+/* Live strategy switcher stays compact above the move list. */
+.ai-version {
+  color: var(--muted);
+  font-size: 11px;
+}
+.ai-settings,
+.ai-switch {
+  border-radius: 10px;
+  background: #eaf5ee;
+  padding-inline: 10px;
+  min-width: 0;
+}
+.ai-settings {
+  padding-top: 10px;
+}
+:is(.ai-settings, .ai-switch) > .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 176px), 1fr));
+  gap: 8px;
+}
+:is(.ai-settings, .ai-switch) > small {
+  display: block;
+  line-height: 1.5;
+  padding-bottom: 9px;
+}
+.ai-switch > small {
+  margin-top: 7px;
+}
+.ai-live {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  min-height: 36px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.ai-live b {
+  color: #075e55;
+  font-size: 13px;
+}
+.ai-switch > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.ai-switch > summary::-webkit-details-marker {
+  display: none;
+}
+.ai-switch > summary span:last-child {
+  margin-left: auto;
+  color: #075e55;
+}
+.ai-switch > summary span:last-child::after {
+  content: " ▾";
+}
+.ai-switch[open] > summary span:last-child::after {
+  content: " ▴";
+}

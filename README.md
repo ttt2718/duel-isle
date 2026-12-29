@@ -8,4 +8,4 @@
 
 这是静态网页发行仓库。引擎使用 [@pkmn/sim](https://github.com/pkmn/ps)，立绘来自 [Smogon Sprites](https://github.com/smogon/sprites)，中文名称数据来自 [PokéAPI](https://github.com/PokeAPI/pokeapi)。相关软件许可说明随 game.js 提供。非官方爱好者项目。
 
-[ai说明互动html](https://github.com/ttt2718/duel-isle/blob/v7-q-guide/docs/Duel-Isle_V7-Q.html)
+[ai说明互动html](https://github.com/ttt2718/duel-isle/blob/main/docs/Duel-Isle_V7-Q.html)

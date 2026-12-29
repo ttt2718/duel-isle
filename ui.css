@@ -3844,3 +3844,166 @@ main > header > strong {
 .ai-switch[open] > summary span:last-child::after {
   content: " ▴";
 }
+
+/* Q6 viewer. The roster and tabs stay in reach when inspecting long sets. */
+.qa-launch, .qa-link {
+  color: #075e55;
+  background: #e2f5e9;
+  border: 1px solid #90bfb0;
+  box-shadow: 0 2px #b3cebd;
+  font-size: 13px;
+  padding: 3px 9px;
+}
+.qa-link { width: 100%; padding: 7px; }
+dialog:has(.qa) {
+  width: min(820px, calc(100vw - 22px));
+  max-width: calc(100vw - 22px);
+  height: min(680px, calc(100dvh - 20px));
+  max-height: calc(100dvh - 20px);
+  overflow: hidden;
+}
+dialog section:has(> .qa) {
+  box-sizing: border-box;
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 10px 14px 12px;
+  gap: 7px;
+}
+dialog section:has(> .qa) h2 { font-size: 19px; margin: 0; }
+dialog section:has(> .qa) h2 small {
+  display: inline;
+  font-size: 13px;
+  margin-left: 6px;
+}
+.qa {
+  --teal: #075e55;
+  --mist: #e5f3ed;
+  display: grid;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 9px;
+  color: #183743;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.qa button { font: inherit; font-weight: 700; min-width: 0; box-shadow: none; }
+.qa button[aria-pressed] { border: 1px solid #c8dcd5; background: #fff; color: var(--teal); }
+.qa button[aria-pressed=true] { border-color: var(--teal); background: var(--teal); color: #fff; }
+.qa button:focus-visible { outline: 2px solid #e8ad29; outline-offset: -3px; }
+.qa small { color: #546969; font-size: 12px; }
+.qa-empty { grid-row: 1/-1; margin: auto; line-height: 1.8; text-align: center; padding: 16px; }
+.qa-empty button { margin: 12px auto; color: #fff; background: var(--teal); padding-inline: 16px; }
+.qa-nav, .qa-switches { display: flex; gap: 5px; }
+.qa-nav button, .qa-switches button { flex: 1; padding: 5px; min-height: 35px; border-radius: 9px; }
+.qa-content {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: minmax(136px, 22%) minmax(0, 1fr);
+  gap: 12px;
+}
+.qa-roster, .qa-detail, .qa-worlds {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 2px 6px 0;
+}
+.qa-roster { display: grid; align-content: start; gap: 4px; }
+.qa-roster button {
+  padding: 4px 5px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  min-height: 50px;
+  border-radius: 10px;
+}
+.qa-roster button small { display: block; font-size: 11px; }
+.qa-roster button[aria-pressed=true] small { color: #b6efda; }
+.qa-roster button > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qa :is(.pic,.custom) { width: 36px; height: 36px; flex: none; }
+.qa .item-icon { font-size: 19px; margin-right: 2px; }
+.qa-line, .qa-shift {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  min-height: 23px;
+}
+.qa-line > :last-child, .qa-shift > :last-child { margin-left: auto; }
+.qa-line strong { font-size: 15px; }
+.qa-badge { border-radius: 6px; background: var(--mist); color: var(--teal); padding: 2px 6px; font-size: 11px; }
+.qa-known, .qa-evidence { margin: 5px 0; line-height: 1.6; color: #096153; }
+.qa-note { font-size: 12px; line-height: 1.55; margin: 6px 0; color: #506c6d; }
+.qa h4 { font-size: 13px; color: #38585b; margin: 7px 0 4px; }
+.qa-charts, .qa-sets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+.qa-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: space-between;
+  min-height: 25px;
+  border-radius: 5px;
+  margin-bottom: 3px;
+  padding: 2px 7px;
+  font-size: 12px;
+  background: linear-gradient(90deg, #cbeade var(--pct), #edf3ee var(--pct));
+}
+.qa-bar b { flex: none; color: var(--teal); font-weight: 700; }
+.qa-seen { font-weight: 700; color: #006556; }
+.qa details { margin: 0; padding: 0; font-size: 12px; background: transparent; border: 0; }
+.qa summary { padding: 5px 1px; min-height: 23px; cursor: pointer; color: var(--teal); font-weight: 600; }
+.qa-worlds { grid-column: 1/-1; }
+.qa-switches { position: sticky; top: 0; z-index: 1; padding-bottom: 3px; background: var(--paper); }
+.qa-switches b { padding-left: 3px; }
+.qa-switches [aria-pressed=true] b { color: #ffea9b; }
+.qa-sets { align-items: start; }
+.qa-set, .qa-timeline article {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #cbded6;
+  border-radius: 10px;
+  background: #fff;
+}
+.qa-attr { color: #536868; font-size: 12px; margin: 4px 0; }
+.qa-moves { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.qa-moves span { padding: 3px 5px; background: #edf4f5; font-size: 12px; border-radius: 5px; }
+.qa-moves .qa-seen { background: #d8f3e7; }
+.qa-stats { width: 100%; font-size: 11px; border-collapse: collapse; }
+.qa-stats th, .qa-stats td { padding: 4px 1px; text-align: center; border: 0; }
+.qa-stats th { color: #486566; background: #edf4f0; }
+.qa-world-mon { min-width: 0; }
+.qa-timeline { display: grid; gap: 8px; padding-top: 5px; }
+.qa-timeline article { border-left: 4px solid #bed3c9; }
+.qa-timeline article:first-child { border-left-color: var(--teal); }
+.qa-shift { font-size: 12px; padding: 3px 0; border-top: 1px solid #eef2ed; }
+.qa-shift > span:last-child { white-space: nowrap; }
+.qa-up { color: #087354; }
+.qa-down { color: #a64e32; }
+@media (min-width: 620px) and (max-height: 500px) {
+  dialog section:has(> .qa) { padding: 5px 10px 7px; gap: 4px; }
+  .qa { gap: 5px; }
+  .qa-nav { position: absolute; top: 6px; left: 31%; right: 9%; z-index: 6; }
+  .qa-nav button { min-height: 32px; }
+  .qa-content { grid-row: 1/-1; }
+  .qa-roster button { min-height: 38px; padding-block: 2px; }
+  .qa-roster :is(.pic,.custom) { width: 31px; height: 31px; }
+}
+@media (max-width: 619px) {
+  dialog section:has(> .qa) { padding: 8px; }
+  .qa-content { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0,1fr); gap: 6px; }
+  .qa-roster { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 2px; padding: 0; }
+  .qa-roster button { flex-direction: column; font-size: 10px; padding: 3px 0; gap: 1px; }
+  .qa-roster button > span:last-child { text-align: center; width: 100%; }
+  .qa-roster button small { display: none; }
+  .qa-charts { gap: 6px; }
+  .qa-sets { grid-template-columns: minmax(0,1fr); }
+  .qa-worlds { grid-row: 1/-1; }
+  .qa-bar { padding-inline: 4px; font-size: 11px; }
+  .qa-switches b { display: block; padding: 0; }
+  .qa .item-icon { font-size: 16px; margin-right: 1px; }
+}

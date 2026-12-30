@@ -3855,22 +3855,25 @@ main > header > strong {
   padding: 3px 9px;
 }
 .qa-link { width: 100%; padding: 7px; }
-dialog:has(.qa) {
+#team-analysis {
   width: min(820px, calc(100vw - 22px));
   max-width: calc(100vw - 22px);
   height: min(680px, calc(100dvh - 20px));
   max-height: calc(100dvh - 20px);
   overflow: hidden;
 }
-dialog section:has(> .qa) {
+#team-analysis::backdrop { backdrop-filter: none; background: #0f2039b8; }
+#team-analysis .x { min-width: 44px; min-height: 44px; }
+#team-analysis section {
   box-sizing: border-box;
   height: 100%;
   grid-template-rows: auto minmax(0, 1fr);
   padding: 10px 14px 12px;
   gap: 7px;
 }
-dialog section:has(> .qa) h2 { font-size: 19px; margin: 0; }
-dialog section:has(> .qa) h2 small {
+#team-analysis section h2 { font-size: 19px; margin: 0; }
+#team-analysis section > .row:first-child { position: static; }
+#team-analysis section h2 small {
   display: inline;
   font-size: 13px;
   margin-left: 6px;
@@ -3887,7 +3890,10 @@ dialog section:has(> .qa) h2 small {
   font-variant-numeric: tabular-nums;
 }
 .qa button { font: inherit; font-weight: 700; min-width: 0; box-shadow: none; }
-.qa button[aria-pressed] { border: 1px solid #c8dcd5; background: #fff; color: var(--teal); }
+.qa button[aria-pressed]:active { transform: none; }
+.qa button[aria-pressed] * { pointer-events: none; }
+.qa-content > [hidden] { display: none; }
+.qa button[aria-pressed] { -webkit-touch-callout: none; user-select: none; border: 1px solid #c8dcd5; background: #fff; color: var(--teal); }
 .qa button[aria-pressed=true] { border-color: var(--teal); background: var(--teal); color: #fff; }
 .qa button:focus-visible { outline: 2px solid #e8ad29; outline-offset: -3px; }
 .qa small { color: #546969; font-size: 12px; }
@@ -3901,11 +3907,10 @@ dialog section:has(> .qa) h2 small {
   grid-template-columns: minmax(136px, 22%) minmax(0, 1fr);
   gap: 12px;
 }
-.qa-roster, .qa-detail, .qa-worlds {
+.qa-roster, .qa-detail {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
   padding: 0 2px 6px 0;
 }
 .qa-roster { display: grid; align-content: start; gap: 4px; }
@@ -3957,8 +3962,8 @@ dialog section:has(> .qa) h2 small {
 .qa-seen { font-weight: 700; color: #006556; }
 .qa details { margin: 0; padding: 0; font-size: 12px; background: transparent; border: 0; }
 .qa summary { padding: 5px 1px; min-height: 23px; cursor: pointer; color: var(--teal); font-weight: 600; }
-.qa-worlds { grid-column: 1/-1; }
-.qa-switches { position: sticky; top: 0; z-index: 1; padding-bottom: 3px; background: var(--paper); }
+.qa-content.qa-all { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); gap: 4px; }
+.qa [data-qa-more] { width: 100%; margin-top: 8px; background: var(--mist); color: var(--teal); }
 .qa-switches b { padding-left: 3px; }
 .qa-switches [aria-pressed=true] b { color: #ffea9b; }
 .qa-sets { align-items: start; }
@@ -3985,7 +3990,7 @@ dialog section:has(> .qa) h2 small {
 .qa-up { color: #087354; }
 .qa-down { color: #a64e32; }
 @media (min-width: 620px) and (max-height: 500px) {
-  dialog section:has(> .qa) { padding: 5px 10px 7px; gap: 4px; }
+  #team-analysis section { padding: 5px 10px 7px; gap: 4px; }
   .qa { gap: 5px; }
   .qa-nav { position: absolute; top: 6px; left: 31%; right: 9%; z-index: 6; }
   .qa-nav button { min-height: 32px; }
@@ -3994,15 +3999,15 @@ dialog section:has(> .qa) h2 small {
   .qa-roster :is(.pic,.custom) { width: 31px; height: 31px; }
 }
 @media (max-width: 619px) {
-  dialog section:has(> .qa) { padding: 8px; }
+  #team-analysis section { padding: 8px; }
+  .qa-nav button { min-height: 44px; }
   .qa-content { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0,1fr); gap: 6px; }
-  .qa-roster { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 2px; padding: 0; }
+  .qa-roster { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 2px; padding: 0; overflow: visible; }
   .qa-roster button { flex-direction: column; font-size: 10px; padding: 3px 0; gap: 1px; }
   .qa-roster button > span:last-child { text-align: center; width: 100%; }
   .qa-roster button small { display: none; }
   .qa-charts { gap: 6px; }
   .qa-sets { grid-template-columns: minmax(0,1fr); }
-  .qa-worlds { grid-row: 1/-1; }
   .qa-bar { padding-inline: 4px; font-size: 11px; }
   .qa-switches b { display: block; padding: 0; }
   .qa .item-icon { font-size: 16px; margin-right: 1px; }

@@ -3855,6 +3855,28 @@ main > header > strong {
   padding: 3px 9px;
 }
 .qa-link { width: 100%; padding: 7px; }
+/* Keep the exit outside the momentum-scrolling battle log. */
+#modal:has(.log-scroll) { overflow: hidden; }
+#modal:has(.log-scroll)::backdrop { backdrop-filter: none; }
+#modal:has(.log-scroll) > section {
+  max-height: calc(87dvh - 4px);
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 8px 16px 14px;
+}
+#modal:has(.log-scroll) > section > .row:first-child { position: static; }
+#modal .log-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#modal .log-scroll .minor { width: 100%; }
+#modal:has(.log-scroll) .x,
+#team-analysis .x {
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: none;
+  transform: none;
+}
 #team-analysis {
   width: min(820px, calc(100vw - 22px));
   max-width: calc(100vw - 22px);
@@ -3863,7 +3885,6 @@ main > header > strong {
   overflow: hidden;
 }
 #team-analysis::backdrop { backdrop-filter: none; background: #0f2039b8; }
-#team-analysis .x { min-width: 44px; min-height: 44px; }
 #team-analysis section {
   box-sizing: border-box;
   height: 100%;

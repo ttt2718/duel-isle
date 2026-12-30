@@ -3877,6 +3877,11 @@ main > header > strong {
   touch-action: none;
   transform: none;
 }
+#root.analysis-background {
+  position: fixed;
+  inset: var(--analysis-top) 0 auto;
+  pointer-events: none;
+}
 #team-analysis {
   width: min(820px, calc(100vw - 22px));
   max-width: calc(100vw - 22px);

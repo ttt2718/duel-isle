@@ -1615,3 +1615,57 @@ body[data-scenery=harbor] .field::before{
   background-size:100% 100%,115% 115%;
   background-position:var(--pad-x,0px) 0,0 57%;
 }
+
+/* Replay shares the normal arena. Only the command deck and archive are new. */
+#root .rv-arena .rv-back {font-size:15px;min-height:38px;padding:4px 8px}
+.rv-arena .caption > span:last-child {font-size:12px;color:#bde5e0;white-space:nowrap}
+.rv-arena .rv-heading {font-variant-numeric:tabular-nums;white-space:nowrap}
+#root .rv-dock {display:grid;grid-template-columns:minmax(0,1fr);min-width:0;align-content:start}
+.rv-dock .rv-three,.rv-dock .rv-speeds,.rv-tools,.rv-result {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px
+}
+.rv-dock .rv-three {grid-template-columns:1fr 1.16fr 1fr}
+.rv-dock .rv-speeds {grid-template-columns:repeat(4,minmax(0,1fr)) minmax(65px,1.28fr)}
+#root .rv-result {grid-template-columns:repeat(2,minmax(0,1fr))}
+#root .rv-dock :is(button,select),#modal .rv-tools button {
+  min-height:44px;padding:5px 2px;line-height:1.15;font-size:clamp(13px,3.65vw,16px)
+}
+#root .rv-dock .rv-play {font-size:17px}
+#root .rv-speeds button[aria-pressed=true],#root .rv-dock .rv-mark[aria-pressed=true] {
+  background:#116966;color:#fff
+}
+#root .arcade-dock .rv-play {background:var(--cyan);color:var(--night);box-shadow:inset 0 2px #baffef,inset 0 -4px #1a918d}
+#root .arcade-dock :is(.rv-speeds button,.rv-mark)[aria-pressed=true] {
+  background:var(--gold);color:var(--night);box-shadow:inset 0 2px #fff29d,inset 0 -4px #ab6d25
+}
+#root .rv-dock select {width:100%;text-align:center;text-align-last:center;border:1px solid var(--stroke);font-size:14px}
+#root .arcade-dock select {background:#101c34;color:var(--gold);border:1px solid #415779;border-radius:0;font-family:var(--pix)}
+.rv-track,.rv-foot {display:flex;align-items:center;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.rv-track input {flex:1;min-width:0;width:0;height:40px;margin:0;padding:0;accent-color:var(--cyan,#177c77);touch-action:pan-y;cursor:pointer;background:transparent;box-shadow:none}
+.rv-track b {min-width:38px;text-align:center;color:var(--cyan,#116966)}
+.rv-track .rv-total,.rv-foot {font-size:13px;color:var(--muted)}
+.rv-foot {min-height:30px;padding:0 4px}
+#root .rv-dock .rv-foot .link {font-size:13px;min-height:34px;background:transparent;box-shadow:none;color:var(--cyan,#116966)}
+.rv-library,.rv-list,.rv-card,.rv-preview,#modal .rv-open {display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:8px}
+#modal .rv-library input[hidden] {display:none}
+.rv-list {gap:18px}
+#modal .rv-open,.rv-preview {gap:5px;text-align:left;overflow-wrap:anywhere;width:100%;padding:10px}
+.rv-title {display:flex;justify-content:space-between;gap:10px;font:17px var(--apix,inherit);align-items:center}
+.rv-title b::before {content:"▶";margin-right:7px;color:var(--aaqua,#167565);font-size:13px}
+.rv-title strong {white-space:nowrap;font-size:14px;color:var(--aaqua,#167565)}
+#modal .rv-lineup {display:grid;grid-template-columns:18px repeat(6,minmax(0,1fr));align-items:center;gap:2px;min-height:58px}
+.rv-lineup em {font-style:normal;font-size:13px;color:var(--agold)}
+.rv-lineup>span {display:grid;min-width:0;justify-items:center}
+#modal .rv-lineup img,#modal .rv-lineup .pic {object-fit:contain;max-width:100%;width:42px;height:40px;image-rendering:pixelated}
+#modal .rv-lineup small {width:100%;font-size:10px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+#modal .rv-member {display:grid;grid-template-columns:48px 1fr;gap:8px;align-items:center;border-top:1px solid var(--stroke);padding:6px 0;font-size:13px;overflow-wrap:anywhere}
+.rv-member small {display:block;line-height:1.5}
+.rv-member img,.rv-member .pic {width:46px;height:43px;object-fit:contain;image-rendering:pixelated}
+@media(max-height:740px){
+  #root .rv-dock :is(button,select) {min-height:38px}
+  .rv-track input {height:32px}
+}
+@media(orientation:portrait) and (max-height:740px){
+  #root .rv-arena .board {max-height:37dvh}
+  #root .rv-arena .foe-slot :is(.custom,.pic) {height:26px}
+}

@@ -313,7 +313,7 @@ ${o.notes.join(`
 
 \u5B83\u6B63\u88AB\u7528\u4F5C\u300C${L}\u300D\uFF0C\u5220\u9664\u540E\u5C06\u56DE\u9000\u4E3A\u300C${m.fallbackName}\u300D\u3002`),confirm(g)?(_=m.next,dn===u&&(dn=null),Ma(),Ce(),xe(L?`\u5DF2\u5220\u9664\u300C${m.removedName}\u300D\uFF0C${L}\u5DF2\u56DE\u9000\u4E3A\u300C${m.fallbackName}\u300D`:`\u5DF2\u5220\u9664\u7528\u6237\u961F\u4F0D\u300C${m.removedName}\u300D\uFF0C\u5F53\u524D\u51FA\u6218\u4E0E\u6307\u5B9A\u5BF9\u624B\u4E0D\u53D8`,4500)):void 0}},l()}function eT(e){if(!e)return;let a=[...Ie.querySelectorAll(".tl-card")].find(t=>t.dataset.ref===e);a&&(a.classList.add("tl-highlight"),a.scrollIntoView({block:"center",behavior:"auto"}))}function qf(e){zs="user",Gt="",ut=[],Zr="",dn=e,Ja.user=Math.max(Ja.user,_.userTeams.length),Ee!=="teams"?_a("teams"):Ce(),eT(e)}function Fu(e,a=ha){if(!e)return xe("\u961F\u4F0D\u4E0D\u5B58\u5728\uFF0C\u65E0\u6CD5\u5BFC\u51FA");let t;try{t=Qa.export(e.team)}catch(s){return $a("\u5BFC\u51FA\u5931\u8D25",s.message)}ca("\u5BFC\u51FA\u961F\u4F0D",`<textarea rows="11" readonly>${ie(t)}</textarea>`+sa(Me("\u590D\u5236\u6587\u672C",async()=>{await navigator.clipboard.writeText(t),xe("\u5DF2\u590D\u5236")}),Me("\u4FDD\u5B58\u6587\u4EF6",()=>FM(e.name+".txt",t))),a)}function aT(){ca("\u5BFC\u5165\u961F\u4F0D",`<textarea id="src" rows="10" placeholder="\u7C98\u8D34 Showdown \u961F\u4F0D\u6587\u672C\u6216 PokePaste \u94FE\u63A5"></textarea><input type="file" accept=".txt" ${Ve(async e=>ma("#src").value=await e.files[0].text(),"change")}>`+pt("\u9884\u89C8\u5E76\u6821\u9A8C",async()=>{let e=ma("#src").value.trim(),a=e.match(/^https:\/\/pokepast\.es\/([0-9a-f]{16})(?:\/raw|\/)?$/);if(a)try{e=(await zu("paste",{id:a[1]},7e3)).text}catch{throw Error("\u94FE\u63A5\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u76F4\u63A5\u7C98\u8D34\u961F\u4F0D\u6587\u672C")}let t=Qa.import(e);if(!t?.length||t.length>6||t.some(s=>!C.species.get(s.species).exists))throw Error("\u8BF7\u68C0\u67E5\u6210\u5458\u82F1\u6587\u540D\uFF0C\u5355\u6B21\u5BFC\u5165 1 \u5230 6 \u53EA");kn({name:"\u5BFC\u5165\u7684\u961F\u4F0D",style:"\u5BFC\u5165",team:t},null)}))}function tT(){kn({name:"\u65B0\u961F\u4F0D",style:"\u81EA\u5B9A\u4E49",team:[]},null)}function kn(e,a=null,t=0){Qr=wt({name:e.name||"\u65B0\u961F\u4F0D",style:e.style||"\u81EA\u5B9A\u4E49",mode:e.mode,team:e.team||[]}),bu=typeof a=="string"&&a.startsWith("user:")?a:null,Cs=t,_a("edit")}function du(e,a,t,s,r=!1){let i="",o="",n="",l=()=>{let M=a.filter(u=>!o||u.types.includes(o)).filter(u=>!n||u.natDexTier===n).filter(u=>!i||(u.name+(u.category?fa(u.name):ze(u.name))+(r?ra(u.name)+u.num:"")).toLowerCase().includes(i)),c=60;function d(){ma("#result").innerHTML=M.slice(0,c).map(u=>Me(s(u),()=>{t(u),ha(),Ce()},"list line")).join("")+(M.length>c?Me("\u66F4\u591A\u7ED3\u679C",()=>{c+=60,d()},"minor"):"")+(M.length?"":"<p>\u65E0\u5339\u914D\u9879\u3002\u8BF7\u68C0\u67E5\u8D5B\u5236\u3001\u914D\u7F6E\u548C\u7981\u7528\u8868\u3002</p>")}d()};ca(e,`<input type="search" placeholder="\u4E2D\u6587 / English" ${Ve(M=>{i=M.value.trim().toLowerCase(),l()},"input")}>`+(r?mt(ka("\u5C5E\u6027",{"":"\u5168\u90E8",...Object.fromEntries(kr.map(M=>[M,ze(M)]))},"",M=>{o=M,l()}),ka("\u56FE\u9274\u5206\u7EA7",{"":"\u5168\u90E8",...Object.fromEntries([...new Set(Wn.map(M=>M.natDexTier))].filter(Boolean).sort().map(M=>[M,M]))},"",M=>{n=M,l()})):"")+'<div id="result"></div>'),l()}function sT(){let{team:e}=Qr,a=e[Cs],t=Dt(e,ye()).errors,s=(n,l)=>{a[n]=l,Ce()},r=n=>du("\u9009\u62E9\u6210\u5458",Wn,l=>{e[n]=D1(l.name,ye()),Cs=n},l=>Ba({species:l.name})+"<b>"+Je(l.name)+"</b>"+l.types.map(Bs).join("")+rt(ie(l.natDexTier)),!0),i=(n,l,M)=>ka(l,Object.fromEntries(M.map(c=>[c,xs()?c:ze(c)])),a[n],c=>s(n,c)),o=sa(Me("\u2039 \u8FD4\u56DE",()=>{zs="user",_a("teams")},"minor"),`<input maxlength="25" value="${ie(Qr.name)}" ${Ve(n=>Qr.name=n.value,"input")}>`,Me("\u4FDD\u5B58",()=>{if(!e.length||!Qr.name.trim())return xe("\u5148\u6DFB\u52A0\u6210\u5458\u5E76\u586B\u5199\u961F\u540D");let n=r7(_,{name:Qr.name.trim(),style:Qr.style||"\u81EA\u5B9A\u4E49",mode:ye().mode,team:e},bu,ye());_=n.next,bu=n.ref;let l=Ma();qf(n.ref),l&&xe(t.length?"\u5DF2\u4FDD\u5B58\u5230\u7528\u6237\u961F\u4F0D\uFF08\u5F53\u524D\u89C4\u5219\u4E0B\u4E0D\u5408\u6CD5\uFF0C\u9700\u8C03\u6574\u540E\u624D\u80FD\u51FA\u6218\uFF09":"\u961F\u4F0D\u5DF2\u4FDD\u5B58\u5230\u7528\u6237\u961F\u4F0D",t.length?3800:1800,!t.length)},"lime"))+Pf()+'<div class="slots">'+Array.from({length:6},(n,l)=>Me(e[l]?Xr(e[l]):"\uFF0B",()=>{e[l]?(Cs=l,Ce()):r(e.length)},Cs===l?"sel":"")).join("")+"</div>";if(a){let{mega:n,base:l,values:M}=Bf(a),c=M(),d=["HP","\u653B\u51FB","\u9632\u5FA1","\u7279\u653B","\u7279\u9632","\u901F\u5EA6"],u=(h,m)=>n?`<b style="display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center"><span style="color:var(--amuted)">${h}</span><span>${m}</span></b>`:`<b>${m}</b>`,p=C.species.get(a.species);o+=sa("<h2>"+Je(a.species)+"</h2>",Me("\u66FF\u6362",()=>r(Cs),"link"),Me("\u79FB\u9664",()=>{e.splice(Cs,1),Cs=0,Ce()},"danger"))+sa(...p.types.map(Bs),Me("\u4E00\u952E\u63A8\u8350\u914D\u62DB",()=>{e[Cs]=D1(a.species,ye()),Ce()},"minor"))+mt(i("ability","\u7279\u6027",Object.values(p.abilities)),i("nature","\u6027\u683C",C.natures.all().map(h=>h.name)),i("teraType","\u592A\u6676\u5C5E\u6027",kr),`<label>\u7B49\u7EA7<input type="number" min="1" max="100" value="${a.level||100}" ${Ve(h=>s("level",Math.max(1,Math.min(100,+h.value||100))),"change")}></label>`,ka("\u6027\u522B",{"":"\u9ED8\u8BA4",M:"\u96C4",F:"\u96CC",N:"\u65E0\u6027\u522B"},a.gender,h=>s("gender",h)),gs("shiny","\u5F02\u8272",a,Ce),p.canGigantamax?gs("gigantamax","\u8D85\u6781\u5DE8\u5316\u56E0\u5B50",a,Ce):"")+sa(Me("<span>\u9053\u5177</span>"+J7(a.item,"\u672A\u643A\u5E26")+'<span aria-hidden="true">\u203A</span>',()=>du("\u9053\u5177",[{name:""},...C.items.all().filter(h=>h.gen<=9&&h.num>0)],h=>a.item=h.name,h=>J7(h.name,"\u4E0D\u643A\u5E26")),"list line item-picker"))+"<h3>\u62DB\u5F0F</h3>"+mt(...Array.from({length:4},(h,m)=>Me(a.moves[m]?Bs(C.moves.get(a.moves[m]).type)+Ht(a.moves[m]):"\uFF0B \u9009\u62E9\u62DB\u5F0F",()=>{let L=P1(a,m,ye());du("\u5408\u6CD5\u62DB\u5F0F \xB7 "+L.length,[{name:""},...L],g=>{g.name?a.moves[Math.min(m,a.moves.length)]=g.name:a.moves.splice(m,1)},g=>g.name?Bs(g.type)+Ht(g.name)+rt((g.category==="Status"?"\u53D8\u5316":g.category==="Physical"?"\u7269\u7406":"\u7279\u6B8A")+" \xB7 "+(g.basePower||"\u2014")+" / "+(g.accuracy===!0?"\u5FC5\u4E2D":g.accuracy)):"\u6E05\u7A7A")},"moveEdit")))+sa("<h3>"+(n?Je(n):"\u80FD\u529B\u503C")+"</h3>",`<small id="ev-left">\u5269\u4F59\u52AA\u529B\u503C ${510-AM(a)}</small>`)+`<div class="stats" ${n?'style="grid-template-columns:30px minmax(0,1fr) 43px 39px 70px"':""}><b>\u80FD\u529B</b><b>\u52AA\u529B\u503C</b><b>EV</b><b>IV</b>${u("\u79CD\u65CF","\u5B9E\u6570")}`+ot.map((h,m)=>{let L=Number(a.evs?.[h]||0),g=a.ivs?.[h]??31,b=y=>{let k=y.type==="range"?y:y.previousElementSibling,A=k.nextElementSibling,w=Math.max(0,Math.min(fu(a,h),Math.round(Number(y.value))));a.evs??={},a.evs[h]=w,xf(k,w),(y===k||y.value!=="")&&(A.value=w),ma("#ev-left").textContent="\u5269\u4F59\u52AA\u529B\u503C "+(510-AM(a));let v=A.nextElementSibling.nextElementSibling;(n?v.lastElementChild:v).textContent=M()[h]},f=y=>{b(y),Ce()},T=y=>{a.ivs??={},a.ivs[h]=Math.max(0,Math.min(31,Math.round(Number(y.value)))),Ce()};return`<b>${d[m]}</b><input type="range" aria-label="${d[m]}\u52AA\u529B\u503C" min="0" max="252" step="${L%4?1:4}" value="${L}" ${Ve(b,"input")} ${Ve(f,"change")}><input type="number" aria-label="${d[m]} EV" min="0" max="${fu(a,h)}" value="${L}" ${Ve(b,"input")} ${Ve(f,"change")}><input type="number" aria-label="${d[m]} IV" min="0" max="31" value="${g}" ${Ve(T,"change")}>${u(l?.[h],c[h])}`}).join("")+"</div>"}return ro(o+jr(yn(),e.length?t.length?"<pre>"+ie(t.join(`
 `))+"</pre>":"\u2713 \u961F\u4F0D\u5408\u6CD5":"\u70B9\u51FB\u4E0A\u65B9\u7684 \uFF0B \u6DFB\u52A0\u6210\u5458\uFF0C\u961F\u4F0D\u9700\u8981 6 \u540D\u6210\u5458\u3002"))}function Gu(e,a,t="\u6807\u8BB0\u672C\u56DE\u5408"){let s=()=>e.marks?.includes(a)?"\u2713 \u5DF2\u6807\u8BB0 \xB7 "+a+" \u56DE\u5408":t;return Me(s(),r=>{let i=e.marks??=[],o=i.indexOf(a);o<0?(i.push(a),i.sort((n,l)=>n-l)):i.splice(o,1),r.textContent=s(),r.classList.toggle("marked",o<0),!((e.historyEntry||e.frames&&_.history.includes(e))&&!Ma())&&xe((o<0?"\u5DF2\u6807\u8BB0":"\u5DF2\u53D6\u6D88\u6807\u8BB0")+"\u7B2C "+a+" \u56DE\u5408")},e.marks?.includes(a)?"minor marked":"minor",!a)}async function EM(e,a,report,back){let t=report??await i4(e,a),s="duel-"+e.ts+"-T"+e.turn+".json",r=JSON.stringify(t),i=new File([r],s,{type:"application/json"}),o=t.markedTurns.length?" \xB7 \u6807\u8BB0 "+t.markedTurns.join("\u3001"):"",n={"in-progress":"\u4EC5\u542B\u5DF2\u5B8C\u6210\u7684\u56DE\u5408\u8BB0\u5F55\u548C\u6211\u65B9\u4FE1\u606F\u3002\u7ED3\u675F\u540E\u53EF\u5728\u6218\u7EE9\u4E2D\u5BFC\u51FA\u53CC\u65B9\u914D\u7F6E\u4E0E\u6307\u4EE4\u3002",recorded:"\u5305\u542B\u53CC\u65B9\u961F\u4F0D\u3001\u968F\u673A\u79CD\u5B50\u3001\u64CD\u4F5C\u548C\u5DF2\u8BB0\u5F55\u7684 AI \u5206\u6790\u3002",legacy:"\u65E7\u7248\u56DE\u653E\u4EC5\u5BFC\u51FA\u73B0\u6709\u8BB0\u5F55\uFF0C\u4E0D\u8865\u9020\u968F\u673A\u79CD\u5B50\u6216 AI \u5206\u6790\u3002","replay-only":"\u672C\u673A\u672A\u627E\u5230\u989D\u5916\u8BCA\u65AD\u6570\u636E\uFF0C\u5C06\u5BFC\u51FA\u5DF2\u6709\u56DE\u653E\u548C\u6807\u8BB0\u3002"}[t.status],l="";navigator.share&&navigator.canShare?.({files:[i]})&&(l=pt("\u5206\u4EAB\u6216\u5B58\u50A8\u5230\u201C\u6587\u4EF6\u201D",async()=>{try{await navigator.share({files:[i]})}catch(M){M.name!=="AbortError"&&xe("\u5206\u4EAB\u4E0D\u53EF\u7528\uFF0C\u8BF7\u4F7F\u7528\u4E0B\u8F7D\u6309\u94AE")}})),ca("\u5BFC\u51FA\u5BF9\u5C40","<b>"+ie(e.summary)+"</b><p>"+ie(e.result+" \xB7 "+e.turn+" \u56DE\u5408"+o)+"</p><p>"+n+"</p>"+l+Me("\u4E0B\u8F7D JSON",()=>FM(s,r,"application/json"),l?"minor":"primary")+rt("\u4EC5\u5BFC\u51FA\u672C\u5C40 \xB7 "+Math.ceil(i.size/1024)+" KB \xB7 \u4E0D\u81EA\u52A8\u4E0A\u4F20"),back)}function rT(e,a){let t=a?e.presenting?.turn:e.b.turn;return mt(Gu(e,t),Me("\u5BFC\u51FA\u5BF9\u5C40",()=>e.historyEntry?EM(e.historyEntry):EM({ts:e.record.startedAt,summary:yn(),result:"\u8FDB\u884C\u4E2D",turn:e.b.turn,frames:e.frames,marks:e.marks,tokens:e.tokens},e),"minor",!!a||vt))}function Wf(e,a){let t=le;t.recorded||(t.recorded=!0,_.mode==="\u6A21\u62DF\u5929\u68AF"&&(_.played++,_.won+=+e,_.rating+=a?0:e?22:-16),_.mode==="\u8FDE\u80DC\u6311\u6218"&&(_.streak=e?_.streak+1:0),_.history.unshift({ts:Date.now(),summary:yn(),result:a?"\u5E73\u5C40":e?"\u80DC\u5229":"\u843D\u8D25",turn:t.b.turn,tokens:t.tokens,frames:t.frames,enemy:t.enemy}),_.history=_.history.slice(0,16),r4(t,_.history[0],_.history)?.catch(()=>xe("\u672C\u673A\u672A\u80FD\u4FDD\u5B58\u8BE6\u7EC6\u5206\u6790\uFF0C\u4ECD\u53EF\u5BFC\u51FA\u672C\u5C40\u56DE\u653E")),Ma())}function iT(){return ro("<h2>"+ya("trophy",22)+"\u672C\u5730\u8D5B\u5B63</h2>"+jr(Df()+" \xB7 "+_.rating+" \u5206",sa("\u5929\u68AF "+_.won+" \u80DC / "+_.played+" \u573A","\u6311\u6218 "+_.streak+" \u8FDE\u80DC"))+pt("已保存录像",()=>rvUI().library())+"<h3>\u8FD1\u671F\u5BF9\u5C40 \xB7 \u4FDD\u7559 16 \u573A</h3>"+(_.history.map(e=>'<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center">'+Me(sa("<b>"+ie(e.result)+"</b>",ie(e.summary),ie(e.turn)+" \u56DE\u5408")+rt(ie(e.enemy.name)+"\u3000"+new Date(e.ts).toLocaleString()),el=>rvUI().recent(e,el),"list")+Me("\u5BFC\u51FA\u5BF9\u5C40",()=>EM(e),"minor")+"</div>").join("")||"<p>\u5BF9\u6218\u7ED3\u675F\u540E\u53EF\u5728\u8FD9\u91CC\u9010\u56DE\u5408\u590D\u76D8\u3002</p>"))}function rvUI(){if(Au)return Au;
-const root=Ie, modal=me, btn=Me, on=Ve, pop=ca, toast=xe, E=ie, N=Je, T=qe, translatedMove=Ht, pic=Ba, muteButton=CM, scene=GM, updateScene=ku, foeStrip=Zf, pixelField=MM, playStep=PM, animateFor=Kf, musicDialog=hu, exportBattle=EM, save=Ma, appendSavedEnemy=au, currentRules=ye, close=ha, handlers=Eu, music=ve, updateChrome=uf, go=_a, exportData=i4, sequence=Yo, beats=oM, emptyScene=iM, boostText=Rd, previewFoes=u4, trackFoes=h4, Dex=C;
+const Battle=it, root=Ie, modal=me, btn=Me, on=Ve, pop=ca, toast=xe, E=ie, N=Je, T=qe, translatedMove=Ht, pic=Ba, muteButton=CM, scene=GM, updateScene=ku, foeStrip=Zf, pixelField=MM, playStep=PM, animateFor=Kf, musicDialog=hu, exportBattle=EM, save=Ma, appendSavedEnemy=au, currentRules=ye, close=ha, handlers=Eu, music=ve, updateChrome=uf, go=_a, exportData=i4, sequence=Yo, beats=oM, emptyScene=iM, boostText=Rd, previewFoes=u4, trackFoes=h4, Dex=C;
 // This store is independent of the 16 rolling records. In particular, IDs from a
 // file must never be used to look up a local battle, team or saved replay.
 const { parseReplayFile, replayArchive } = (() => {
@@ -434,6 +434,17 @@ const { parseReplayFile, replayArchive } = (() => {
     roster(data.me)
     roster(data.enemy)
     check(array(data.frames, 8192, 1), '战斗画面')
+    if (data.damageStates != null) {
+      check(array(data.damageStates, data.frames.length, data.frames.length), '伤害记录')
+      for (const pair of data.damageStates) {
+        check(array(pair, 2, 2), '伤害记录')
+        for (const side of pair) {
+          check(array(side, 2, 1), '伤害记录')
+          for (const p of side) if (p != null)
+            check(object(p) && label(p.species) && int(p.maxhp, 9999, 1) && int(p.hp, p.maxhp), '精确体力')
+        }
+      }
+    }
     let slots, prev = null, total = 0
     for (const f of data.frames) {
       check(object(f) && int(f.turn, data.turn, prev?.turn ?? 0), '画面顺序')
@@ -597,6 +608,475 @@ const { parseReplayFile, replayArchive } = (() => {
   }
   return { parseReplayFile, replayArchive }
 })()
+;
+
+// Historical frames store only the post-request board. Keep equipment across
+// switches, but reset temporary abilities and types whenever a slot is replaced.
+// Only the selected turn needs the timeline's intermediate battle scenes.
+function damageMoments(data, round) {
+  const { frames } = data;
+  const teams = [data.me, data.enemy].map(team => team?.team || []);
+  const items = [new Map(), new Map()], active = [[], []], usedZ = [false, false];
+  const result = [];
+  const id = name => String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const base = species => Dex.species.get(species).baseSpecies || species;
+  const key = x => /^p[12][ab]/.test(x) ? [Number(x[1]) - 1, +(x[2] === "b")] : null;
+  function member(side, species) {
+    const sets = teams[side], family = base(species);
+    const set = sets.find(s => id(s.species) === id(species)) ||
+      sets.find(s => base(s.species) === family) || null;
+    const identity = set || family;
+    if (!items[side].has(identity)) items[side].set(identity, set?.item || "");
+    return { set, identity, species };
+  }
+  function ability(r, species = r.species) {
+    if (r.ability != null) return r.ability;
+    const sp = Dex.species.get(species);
+    if (sp.isMega || sp.isPrimal || /^(Mega|Primal)/.test(sp.forme || ""))
+      return sp.abilities?.[0] || "";
+    return r.set?.ability || "";
+  }
+  function checkpoint(index) {
+    const frame = frames[index];
+    frame.sides.forEach((team, side) => team.forEach((p, slot) => {
+      if (!p) { active[side][slot] = null; return; }
+      let r = active[side][slot];
+      if (!r || (!r.transformed && base(r.species) !== base(p.species)))
+        r = active[side][slot] = member(side, p.species);
+      r.species = p.species;
+      r.protocolHp = false;
+      const exact = data.damageStates?.[index]?.[side]?.[slot];
+      r.exact = exact && exact.species === p.species &&
+        Number.isSafeInteger(exact.hp) && Number.isSafeInteger(exact.maxhp) &&
+        exact.hp >= 0 && exact.hp <= exact.maxhp && exact.maxhp > 0 && exact.maxhp <= 9999 &&
+        Math.ceil(exact.hp * 100 / exact.maxhp) === p.hp &&
+        (!p.raw?.includes("/") || p.raw === exact.hp + "/" + exact.maxhp)
+        ? exact : null;
+    }));
+  }
+  function scene(board) {
+    const sides = board.sides.map((team, side) => team.map((p, slot) => {
+      if (!p) return null;
+      const r = active[side][slot] || member(side, p.species);
+      let types = r.types;
+      if (r.roost && !p.tera) {
+        types = (types || Dex.species.get(p.species).types).filter(t => t !== "Flying");
+        if (!types.length) types = ["Normal"];
+      }
+      const exact = r.exact && Math.ceil(100 * r.exact.hp / r.exact.maxhp) === p.hp ? r.exact : null;
+      return {
+        ...p, beingCalledBack: false, set: r.set, item: items[side].get(r.identity), ability: ability(r, p.species),
+        abilitySuppressed: r.ability === "", currentTypes: types, zUsed: usedZ[side],
+        exactHp: exact?.hp, exactMaxhp: exact?.maxhp, protocolHp: side === 1 && !!r.protocolHp,
+      };
+    }));
+    return { sides, turn: board.turn, left: board.left, effects: board.effects };
+  }
+  function opening(board, label, frame) {
+    const first = side => Math.max(0, board.sides[side].findIndex(p => p?.hp));
+    result.push({ label, state: scene(board), side: 0, slot: first(0), target: first(1), frame });
+  }
+
+  for (let i = 0; i < round.end; i++) {
+    const f = frames[i], protocol = f.protocol || [], selected = i >= round.start;
+    const prev = frames[i - 1];
+    if (i === round.start && prev && (protocol.length || f.round != null))
+      opening(prev, "回合开始", i);
+    const moves = selected && protocol.length
+      ? sequence(prev || emptyScene(f.left[0], f.sides[0].length), protocol)
+        .filter(s => (s.kind === "move" || s.kind === "announce") && !s.repeat)
+      : [];
+    let next = 0;
+    for (const line of protocol) {
+      const [, op, x = "", y = "", z = "", extra = "", ...rest] = line.split("|");
+      if (op === "turn") {
+        for (const r of active.flat()) if (r) r.roost = false;
+        continue;
+      }
+      const loc = key(x);
+      if (!loc) continue;
+      const [side, slot] = loc;
+      if (op === "switch" || op === "drag" || op === "replace") {
+        active[side][slot] = member(side, y.split(",")[0]);
+        active[side][slot].protocolHp = !!z;
+        continue;
+      }
+      if (op === "swap") {
+        const other = 1 - slot, row = active[side];
+        [row[slot], row[other]] = [row[other], row[slot]];
+        continue;
+      }
+      const r = active[side][slot];
+      if (op === "move" || op === "-anim") {
+        const step = moves[next++];
+        const isZ = !!r?.pendingZ || line.includes("|[zeffect]") || !!Dex.moves.get(y).isZ;
+        if (step && op === "move" && result.length < 64) {
+          const target = step.targets.find(k => +k[0] !== side && step.state.sides[1-side][+k[1]]?.hp);
+          const state = scene(step.state);
+          const opposing = state.sides[1 - side];
+          if (y === "Pursuit" && target && line.includes("|[from] Pursuit")) {
+            const victim = opposing[+target[1]];
+            victim.beingCalledBack = true;
+            const start = result[0]?.state.sides[1-side][+target[1]];
+            if (start && start.species === victim.species) start.beingCalledBack = true;
+          }
+          let baseMove = y;
+          if (isZ) {
+            const decision = data.decisions?.find(d => d.frame === i);
+            const cmd = side ? decision?.opponentCommand : decision?.command;
+            const match = typeof cmd === "string" && cmd.split(",")[slot]?.trim().match(/^move ([1-4])\b.*\bzmove\b/);
+            baseMove = match ? r?.set?.moves?.[+match[1] - 1] : undefined;
+          }
+          result.push({ label: side ? "对方出招前" : "我方出招前", state, side, slot,
+            target: target ? +target[1] : Math.max(0, opposing.findIndex(p => p?.hp)),
+            move: y, baseMove, isZ, frame: i });
+        }
+        if (isZ) usedZ[side] = true;
+        if (r) r.pendingZ = false;
+        continue;
+      }
+      if (!r) continue;
+      if (op === "-zpower") r.pendingZ = true;
+      if (op === "-damage" || op === "-heal" || op === "-sethp" || op === "faint") {
+        r.exact = null; // A real change can be hidden by rounding to the same percentage.
+        r.protocolHp = true;
+        const other = op === "-sethp" && key(z);
+        if (other && active[other[0]][other[1]]) {
+          active[other[0]][other[1]].exact = null;
+          active[other[0]][other[1]].protocolHp = true;
+        }
+      }
+      if (op === "-item" || op === "-enditem")
+        items[side].set(r.identity, op === "-item" ? y : "");
+      if (op === "-ability" || op === "-endability") r.ability = op === "-ability" ? y : "";
+      if (op === "-activate" && /^(?:move: )?Skill Swap$/i.test(y)) {
+        const pos = key(rest.find(a => a.startsWith("[of] "))?.slice(5));
+        const other = pos && active[pos[0]][pos[1]];
+        if (other) [r.ability, other.ability] = [z || ability(other), extra || ability(r)];
+      }
+      if (op === "detailschange" || op === "-formechange") {
+        r.species = y.split(",")[0];
+        r.types = undefined;
+      }
+      if (op === "-mega" || op === "-primal") r.ability = undefined;
+      if (op === "-transform") {
+        const pos = key(y), other = pos && active[pos[0]][pos[1]];
+        if (other) {
+          r.transformed = true;
+          r.ability = ability(other);
+          r.types = other.types;
+          r.species = other.species;
+        }
+      }
+      if (op === "-singleturn" && /^(?:move: )?Roost$/i.test(y)) r.roost = true;
+      if (op === "-start" && y === "typechange") r.types = z.split("/");
+      if (op === "-start" && y === "typeadd") r.types = [...(r.types || Dex.species.get(r.species).types), z];
+      if (op === "-end" && (y === "typechange" || y === "typeadd")) r.types = undefined;
+    }
+    checkpoint(i);
+    if (selected && !result.length) opening(f, round.number ? "录像快照" : "首发登场", i);
+  }
+  return result;
+}
+;
+
+// A sheet of numbers for one attack, never a replay of recorded commands.
+// Only normalized set fields and explicitly supported effects enter the engine.
+const keys = ["hp", "atk", "def", "spa", "spd", "spe"];
+const spread = (input, fallback, cap) => Object.fromEntries(keys.map(k => {
+  const n = input?.[k];
+  return [k, Number.isInteger(n) && n >= 0 && n <= cap ? n : fallback];
+}));
+const weather = new Set(["raindance", "sunnyday", "sandstorm", "snow", "hail", "desolateland", "primordialsea", "deltastream"]);
+const terrain = new Set(["electricterrain", "grassyterrain", "mistyterrain", "psychicterrain"]);
+const conditional = new Set(["counter", "mirrorcoat", "metalburst", "comeuppance", "bide", "psywave",
+  "magnitude", "present", "beatup", "lastrespects", "ragefist"]);
+const zStones = {
+  Normal:"Normalium Z", Fire:"Firium Z", Water:"Waterium Z", Grass:"Grassium Z",
+  Electric:"Electrium Z", Ice:"Icium Z", Fighting:"Fightinium Z", Poison:"Poisonium Z",
+  Ground:"Groundium Z", Flying:"Flyinium Z", Psychic:"Psychium Z", Bug:"Buginium Z",
+  Rock:"Rockium Z", Ghost:"Ghostium Z", Dragon:"Dragonium Z", Dark:"Darkinium Z",
+  Steel:"Steelium Z", Fairy:"Fairium Z",
+};
+function combatSet(p, moves, item) {
+  const set = p.set || {};
+  const species = Dex.species.get(p.species);
+  if (!species.exists) throw Error("录像中的形态无法识别");
+  const ability = Dex.abilities.get(p.ability ?? set.ability ?? species.abilities[0]);
+  return {
+    species: species.name, level: Math.min(100, p.level || set.level || 100),
+    gender: p.gender === "M" || p.gender === "F" ? p.gender : "N",
+    nature: Dex.natures.get(set.nature || "Serious").name || "Serious",
+    ivs: spread(set.ivs, 31, 31), evs: spread(set.evs, 0, 252),
+    item: Dex.items.get(item ?? p.item ?? set.item ?? "").id,
+    ability: p.abilitySuppressed ? "" : ability.id,
+    happiness: Number.isInteger(set.happiness) ? Math.min(255, Math.max(0, set.happiness)) : 255,
+    moves: moves.length ? moves : ["Splash"],
+  };
+}
+
+function replayHp(p, max) {
+  if (p.exactMaxhp === max && Number.isInteger(p.exactHp) && p.exactHp > 0 && p.exactHp <= max)
+    return [p.exactHp, p.exactHp];
+  const [cur, total] = String(p.raw).split("/").map(Number);
+  if (total === max && cur > 0 && cur <= max) return [cur, cur];
+  // The public channel rounds HP up. 70% of 524 means 362–366, not 367.
+  if (p.protocolHp && p.hp === 100) return [max, max];
+  const upper = p.protocolHp && p.hp === 99 ? max - 1 : Math.floor(p.hp * max / 100);
+  return [Math.max(1, Math.floor((p.hp - 1) * max / 100) + 1), Math.max(1, upper)];
+}
+
+function projection(ctx, item) {
+  const { state, side, attacker, defender, moves } = ctx;
+  const doubles = state.sides[0].length > 1;
+  const sim = new Battle({
+    formatid: doubles ? "gen9doublescustomgame" : "gen9customgame", seed: [1, 2, 3, 4],
+    p1: { name: "A", team: [combatSet(attacker, moves, item)] },
+    p2: { name: "B", team: [combatSet(defender, [], undefined)] },
+  });
+  function activate(team, p, index) {
+    const mon = team.pokemon[0];
+    team.active[0] = mon;
+    mon.isActive = mon.isStarted = true;
+    for (const [, key, n] of (p.boosts || "").matchAll(/\b(atk|def|spa|spd|spe|accuracy|evasion)([+-][1-6])/g))
+      mon.boosts[key] = Number(n);
+    mon.status = ["brn","frz","par","psn","tox","slp"].includes(p.status) ? p.status : "";
+    if (p.abilitySuppressed) mon.ability = "";
+    if (p.currentTypes?.length && p.currentTypes.every(t => Dex.types.get(t).exists)) mon.types = [...p.currentTypes];
+    if (p.tera && Dex.types.get(p.tera).exists) mon.terastallized = mon.teraType = p.tera;
+    if (p.effects?.some(e => ["极巨化","超极巨化","dynamax"].includes(e))) {
+      mon.volatiles.dynamax = { id:"dynamax", target:mon };
+      mon.maxhp *= 2;
+    }
+    if (p.effects?.some(e => ["电磁飘浮","magnetrise"].includes(e))) mon.addVolatile("magnetrise");
+    if (mon.ability === "supremeoverlord") mon.abilityState.fallen = Math.max(0, Math.min(5, ctx.size - state.left[index]));
+    const hp = replayHp(p, mon.maxhp);
+    mon.hp = hp[1];
+    for (const e of state.effects) {
+      if (e.side === index && ["reflect","lightscreen","auroraveil","tailwind","safeguard"].includes(e.id))
+        team.addSideCondition(e.id, mon);
+    }
+    return { mon, hp };
+  }
+  const a = activate(sim.p1, attacker, side), d = activate(sim.p2, defender, 1 - side);
+  for (const { id } of state.effects) {
+    if (weather.has(id)) sim.field.setWeather(id, a.mon);
+    if (terrain.has(id)) sim.field.setTerrain(id, a.mon);
+    if (["gravity","wonderroom","magicroom","trickroom"].includes(id)) sim.field.addPseudoWeather(id, a.mon);
+  }
+  return { sim, a:a.mon, d:d.mon, ahp:a.hp, dhp:d.hp };
+}
+
+function singleHit(ctx, base, z, item, crit, value, lowHP) {
+  const { sim, a, d, ahp, dhp } = projection(ctx, item);
+  if (lowHP) { a.hp = ahp[0]; d.hp = dhp[0]; }
+  // Use the same damage hooks as the live calculator, but no chance rolls
+  // or shared state. A fresh projection isolates berries, gems and immunity.
+  sim.randomizer = x => Math.floor(x * value / 100);
+  let move = sim.dex.getActiveMove(base.id);
+  if (z) move = sim.actions.getActiveZMove(move, a);
+  else if (a.volatiles.dynamax) move = sim.actions.getActiveMaxMove(move, a);
+  if (move.id === "pursuit" && ctx.defender.beingCalledBack) d.beingCalledBack = true;
+  sim.setActiveMove(move, a, d);
+  for (const event of ["ModifyType","ModifyMove"])
+    sim.singleEvent(event, move, null, a, d, move, move);
+  for (const event of ["ModifyType","ModifyMove"])
+    move = sim.runEvent(event, a, d, move, move);
+  move.willCrit = !!(move.willCrit || crit);
+  move.hit = 1;
+  const living = group => group.filter(x => x?.hp && x.status !== "fnt").length;
+  move.spreadHit = ["allAdjacent","allAdjacentFoes"].includes(move.target) &&
+    living(ctx.state.sides[1-ctx.side]) + (move.target === "allAdjacent" ? living(ctx.state.sides[ctx.side])-1 : 0) > 1;
+  if (!sim.runEvent("TryHit", d, a, move)) return { amount:0, ko:false };
+  const raw = sim.actions.getDamage(a, d, move, true);
+  const amount = raw === false ? 0 : raw;
+  if (!Number.isFinite(amount)) throw Error("无法计算");
+  const holds = d.hp === d.maxhp && (d.hasItem("focussash") ||
+    (d.hasAbility("sturdy") && !sim.suppressingAbility(d)));
+  return { amount, ko:amount >= d.hp && !holds, holds:holds && amount >= d.hp };
+}
+
+function rangeForMove(ctx, base, setup, crit, z = false, item) {
+  const row = { id:base.id, name:base.name, z, item, bp:base.basePower };
+  if (base.category === "Status") return { ...row, skip:"变化招式" };
+  if (!z && (base.ohko || conditional.has(base.id))) return { ...row, skip:"条件伤害" };
+  try {
+    if (z) {
+      const active = setup.sim.actions.getActiveZMove(setup.sim.dex.getActiveMove(base.id), setup.a);
+      row.zName = active.name;
+      row.bp = active.basePower;
+    }
+    row.switching = !z && base.id === "pursuit" && ctx.defender.beingCalledBack;
+    row.multi = !z && !setup.a.volatiles.dynamax && !!base.multihit;
+    const uncertainHP = setup.dhp[0] !== setup.dhp[1] || setup.ahp[0] !== setup.ahp[1];
+    let min = Infinity, max = 0, low = 16, high = 0;
+    for (const useLow of (uncertainHP ? [false,true] : [false])) {
+      let count = 0;
+      for (let value = 85; value <= 100; value++) {
+        const hit = singleHit(ctx, base, z, item, crit, value, useLow);
+        min = Math.min(min, hit.amount);
+        max = Math.max(max, hit.amount);
+        if (hit.ko) count++;
+        if (hit.holds) row.holds = true;
+      }
+      low = Math.min(low, count);
+      high = Math.max(high, count);
+    }
+    return { ...row, min, max, low, high };
+  } catch { return { ...row, skip:"暂无法估算" }; }
+}
+
+function replayDamage(ctx, { crit = false, compare = false, allowZ = true } = {}) {
+  const setup = projection(ctx);
+  const rows = [];
+  for (const id of ctx.moves) {
+    const m = Dex.moves.get(id);
+    if (!m.exists || m.isZ || m.isMax) continue;
+    rows.push(rangeForMove(ctx, m, setup, crit));
+    if (!allowZ || ctx.attacker.zUsed || m.category === "Status" || setup.a.volatiles.dynamax) continue;
+    const crystal = zStones[m.type];
+    if (setup.sim.actions.getZMove(m, setup.a)) {
+      rows.push(rangeForMove(ctx, m, setup, crit, true));
+    } else if (compare && crystal && m.zMove?.basePower && !setup.a.species.isMega && !setup.a.species.isPrimal) {
+      const alternate = projection(ctx, crystal);
+      if (alternate.sim.actions.getZMove(m, alternate.a))
+        rows.push(rangeForMove(ctx, m, alternate, crit, true, crystal));
+    }
+  }
+  const summary = (mon, hp) => ({ hp, max:mon.maxhp, speed:mon.getStat("spe") });
+  return { rows, atk:summary(setup.a,setup.ahp), def:summary(setup.d,setup.dhp) };
+}
+
+const band = (lo, hi) => lo === hi ? String(lo) : lo + "–" + hi;
+
+// Never consult the current selection or Battle object. Keep this panel local
+// to the open recording so scrubbing, exporting and closing cannot affect play.
+function damagePanel(ui, data, rounds, index, seek) {
+  const { modal, pop, E, N, T, translatedMove } = ui;
+  let moments, momentIndex, side, slots, compare = false, crit = false;
+  pop("伤害计算", '<div class="rd-panel"></div>');
+  const host = modal.querySelector(".rd-panel");
+  const option = (value, text, selected) =>
+    '<option value="' + value + '"' + (selected === value ? " selected" : "") + ">" + text + "</option>";
+  function selectMoment(i) {
+    momentIndex = i;
+    const m = moments[i];
+    side = m.side;
+    slots = side ? [m.target, m.slot] : [m.slot, m.target];
+    render();
+  }
+  function turn(next) {
+    if (next < 0 || next >= rounds.length) return;
+    if (index !== next) seek(next, false);
+    index = next;
+    moments = damageMoments(data, rounds[index]);
+    selectMoment(0);
+    modal.scrollTop = 0;
+  }
+  function member(p, values, label) {
+    const extra = [p.abilitySuppressed ? "特性失效" : p.ability ? T(p.ability) : "特性未知",
+      p.item ? T(p.item) : p.set ? "无道具" : "道具未知", p.status && T(p.status),
+      p.tera && "太晶·" + T(p.tera), E(boostText(p.boosts))].filter(Boolean);
+    return '<div class="rd-member"><small>' + label + " · 速度 " + values.speed + "</small><b>" +
+      N(p.species) + "</b><span>" + band(...values.hp) + " / " + values.max + " HP</span><small>" +
+      extra.join(" · ") + "</small></div>";
+  }
+  function line(row, max, actual) {
+    const real = !row.item && actual && !!row.z === !!actual.isZ &&
+      (actual.baseMove ? Dex.moves.get(actual.baseMove).id === row.id :
+        row.z && row.zName === actual.move && !actual.ambiguous);
+    const name = (row.z ? "Z · " : "") + translatedMove(row.name);
+    const hint = [real && "实战", row.item && "假设换" + T(row.item),
+      row.zName && translatedMove(row.zName), row.z && row.bp && "威力 " + row.bp,
+      row.multi && "仅首击", row.switching && "换出时威力翻倍", row.holds && "满血保命"].filter(Boolean);
+    const cell = "<div><b>" + name + "</b><small>" + hint.join(" · ") + "</small></div>";
+    const attrs = ' class="rd-move' + (real ? " rd-real" : row.item ? " rd-alt" : "") +
+      '" data-move-id="' + E(row.id) + '" data-z="' + !!row.z + '"';
+    if (row.skip) return "<div" + attrs + ">" + cell + '<small class="rd-skip">' + row.skip + "</small></div>";
+    const pct = n => Math.round(n * 1000 / max) / 10;
+    const odds = band(row.low * 6.25, row.high * 6.25) + "%";
+    const chance = row.multi ? "—" : !row.max ? "无效" : odds;
+    return "<div" + attrs + ">" + cell + "<div><b>" + band(row.min, row.max) +
+      '</b><small>' + band(pct(row.min), pct(row.max)) + '%</small></div><strong class="' +
+      (row.multi ? "" : row.low === 16 ? "rd-ko" : row.high ? "rd-roll" : "") + '">' + chance + "</strong></div>";
+  }
+
+  function render() {
+    const point = moments[momentIndex], state = point.state;
+    const { number } = rounds[index];
+    const a = state.sides[side][slots[side]], d = state.sides[1-side][slots[1-side]];
+    const present = p => p && p.hp > 0 && p.status !== "fnt";
+    const z = data.rules?.z !== false && a && !a.zUsed && !a.gmax &&
+      !Dex.species.get(a.species).isMega && !Dex.species.get(a.species).isPrimal;
+    const names = ["我方","对方"];
+    const select = state.sides[0].length === 1 ? "" : '<div class="rd-pair">' +
+      state.sides.map((group, i) => '<select aria-label="' + names[i] + '位置" data-slot-index="' + i + '">' +
+        group.map((p,j) => option(j, (j ? "B · " : "A · ") + (p ? N(p.species) : "空位"), slots[i])).join("") +
+        "</select>").join("") + "</div>";
+    const fields = state.effects.map(e =>
+      (e.side === 0 || e.side === 1 ? names[e.side] : "") + T(e.id)).join(" · ");
+    host.innerHTML = '<div class="rd-nav"><button class="minor" data-rd="prev"' +
+      (!index ? " disabled" : "") + '>‹ 上回合</button><b>' + (number ? "第 " + number + " 回合" : "首发登场") +
+      '</b><button class="minor" data-rd="next"' + (index === rounds.length - 1 ? " disabled" : "") +
+      '>下回合 ›</button></div><select aria-label="计算时点" class="rd-moment">' +
+      moments.map((m,i) => option(i, E(m.label) + (m.move ? " · " + translatedMove(m.move) : ""), momentIndex)).join("") +
+      '</select><div class="rd-pair">' + names.map((name, i) => '<button class="minor" data-rd="side' +
+      i + '" aria-pressed="' + (side === i) + '">' + name + "攻击</button>").join("") + "</div>" + select +
+      (fields ? '<small class="rd-field">' + fields + "</small>" : "") +
+      '<div class="rd-values"></div>';
+    const body = host.querySelector(".rd-values");
+    if (!present(a) || !present(d)) {
+      body.textContent = "这个时点有空位或成员已倒下，请切换到出招前或其他位置。";
+      return;
+    }
+    const actual = moments.find((m,i) => m.move && m.side === side && m.slot === slots[side] &&
+      m.target === slots[1-side] && (momentIndex ? i === momentIndex :
+        m.state.sides[side][m.slot]?.species === a.species && m.state.sides[1-side][m.target]?.species === d.species));
+    const moves = [...new Set((a.set?.moves?.length ? a.set.moves :
+      moments.filter(m => m.move && m.side === side && m.state.sides[side][m.slot]?.species === a.species)
+        .map(m => m.baseMove)).filter(Boolean).map(m => Dex.moves.get(m)).filter(m => m.exists).map(m => m.id))].slice(0,4);
+    if (!moves.length) {
+      body.textContent = "这份录像没有记录该成员的招式。可切换攻击方，或导入对局结束后导出的完整战报。";
+      return;
+    }
+    try {
+      const ctx = { state, side, attacker:a, defender:d, moves, size:data.frames[0].left[side] };
+      const { rows, atk, def } = replayDamage(ctx, { crit, compare, allowZ:z });
+      const picked = actual && { ...actual, ambiguous:rows.filter(r => !r.item && r.zName === actual.move).length > 1 };
+      const unknown = !a.set || !d.set;
+      const approximate = atk.hp[0] !== atk.hp[1] || def.hp[0] !== def.hp[1];
+      body.innerHTML = '<div class="rd-pair rd-versus">' + member(a,atk,"攻击") + member(d,def,"防守") + "</div>" +
+        '<div class="rd-options"><button data-rd="crit" aria-label="暴击" aria-pressed="' + crit + '">暴击</button>' +
+        (z ? '<button data-rd="compare" aria-label="试算换 Z 纯晶" aria-pressed="' + compare + '">试算换 Z 纯晶</button>' : "") + "</div>" +
+        (unknown ? '<p class="rd-caution">配置缺失，缺失方按中性性格、零努力值、31 个体值和已知道具估算。</p>' : "") +
+        '<div class="rd-move rd-head"><span>招式</span><span>伤害 / 满血占比</span><span>击倒率</span></div>' +
+        rows.map(row => line(row, def.max, picked)).join("") +
+        '<small class="rd-notes">' +
+        (approximate ? "部分 HP 由录像百分比反推，临界击倒率按血量两端估算。" : "") +
+        (compare && z ? "“假设换”仅替换该招式对应的纯晶。" : "") +
+        "按命中后 16 档伤害计算，默认不计随机暴击。多段招式仅列首击。守住、替身、部分临时效果和双打队友加成未计入。</small>";
+    } catch {
+      body.textContent = "当前录像的形态或配置不足以计算伤害，请切换计算时点。";
+    }
+  }
+  host.onclick = e => {
+    const key = e.target.closest("[data-rd]")?.dataset.rd;
+    if (!key) return;
+    if (key === "prev" || key === "next") return turn(index + (key === "next" ? 1 : -1));
+    if (key === "crit") crit = !crit;
+    if (key === "compare") compare = !compare;
+    if (key.startsWith("side")) side = Number(key.at(-1));
+    render();
+  };
+  host.onchange = e => {
+    if (e.target.matches(".rd-moment")) selectMoment(+e.target.value);
+    else if (e.target.matches("[data-slot-index]")) {
+      slots[+e.target.dataset.slotIndex] = +e.target.value;
+      render();
+    }
+  };
+  turn(index);
+}
 ;
 
 // The simulator may request several choices inside a single turn. The turn
@@ -893,8 +1373,9 @@ function createReplayUI(ui) {
         rate = speed;
         for (const key of $(".rv-speeds").children) key.setAttribute("aria-pressed", key === el);
       }, "minor")).join("") + "</div>" +
-      '<div class="rv-three">' + btn("从头重播", () => seek(0, true), "minor") +
-      btn("重播本回合", () => seek(cursor, true, true), "minor") + btn("双方阵容", hold(info), "minor") + "</div>" +
+      '<div class="rv-three rv-four">' + btn("从头重播", () => seek(0, true), "minor") +
+      btn("重播本回合", () => seek(cursor, true, true), "minor") + btn("双方阵容", hold(info), "minor") +
+      btn("伤害计算", hold(() => damagePanel(ui, data, rounds, cursor, seek)), "minor rv-damage") + "</div>" +
       '<div class="rv-three">' + btn("标记本回合", mark, "minor rv-mark") +
       '<select aria-label="跳转至关键回合" class="rv-jump" ' + on(el => {
         if (el.value !== "") seek(+el.value);
@@ -1079,7 +1560,7 @@ async function oT(){if(Wa)return;let e=ye(),a=Bu(),t=Dt(a.team,e).errors;if(t.le
 \u53EF\u8C03\u6574\u89C4\u5219\u6216\u91CD\u65B0\u9009\u62E9\u961F\u4F0D\u540E\u91CD\u8BD5\u3002`)}finally{Wa=!1,Ee==="home"&&Ce()}}function nT(){if(Ee!=="preview"||Wa||vt||!le)return;let e=ye(),a=M=>M.map(c=>c.species).sort().join("|"),t=a(le.enemy.team),s=a(le.me.team),r=nn(e).filter(M=>a(M.team)!==t);if(!r.length)return xe("\u5F53\u524D\u89C4\u5219\u4E0B\u6CA1\u6709\u5176\u4ED6\u53EF\u7528\u7684\u9884\u8BBE\u5BF9\u624B");let i=r.filter(M=>a(M.team)!==s),[o]=sr(i.length?i:r),n={name:o.name,style:o.style,team:wt(o.team)},l=Kn(le.me.team,n.team,e);le={me:le.me,enemy:n,b:l,brain:le.brain,tokens:le.tokens,open:e.open,frames:[],cursor:0,recorded:!1},pu(n.team,!1),Ce()}function lT(){(zt(BM())||zt(bn(le)))&&le.b.p1.active.length===1&&Nt.warm();let{me:e,enemy:a}=le,t=Number(ye().mode.at(-1)),s=ye().mode.startsWith("D")?2:1,r=(i,o,n)=>Me((n||le.open?Xr(i):Ba(i))+"<b>"+Je(i.species)+"</b>"+rt(C.species.get(i.species).types.map(Bs).join(""))+(n&&Xa.includes(o)?(Xa.indexOf(o)<s?"<em data-lead>":"<em>")+(Xa.indexOf(o)+1)+"</em>":""),()=>{if(!Wa){if(!n)return $a(Je(i.species),ye().open?VM([i]):"\u961F\u8868\u672A\u516C\u5F00");Xa.includes(o)?Xa.splice(Xa.indexOf(o),1):Xa.length<t&&Xa.push(o),Ce()}},"member "+(n&&Xa.includes(o)?"sel":""));return ro(sa(Me("\u2039 \u9000\u51FA",()=>_a("home"),"minor"),yn())+Uu()+sa('<h3 class="preview-foe">\u5BF9\u624B \xB7 '+ie(a.name)+"</h3>",'<div class="row foe-actions">'+(le.open?Me("\u961F\u8868",()=>$a("\u516C\u5F00\u961F\u8868",VM(a.team)),"link"):"")+Me("\u968F\u673A\u5BF9\u624B",nT,"minor")+"</div>")+'<div class="six">'+a.team.map((i,o)=>r(i,o,!1)).join("")+"</div>"+sa("<h3>\u6211\u65B9 \xB7 \u9009 "+t+" \u53EA\uFF0C\u524D "+s+" \u53EA\u9996\u53D1</h3>",Me("\u91CD\u9009",()=>{Xa=[],Ce()},"link"))+'<div class="six">'+e.team.map((i,o)=>r(i,o,!0)).join("")+"</div>"+sa(Me("\u63A8\u8350\u9009\u51FA",()=>{let i=Jr.recommendLead();i&&(Xa=i.positions.map(o=>o-1),Ce())},"minor"),pt(t===6?"\u786E\u8BA4\u9996\u53D1\u5E76\u5F00\u6218":"\u786E\u8BA4\u9009\u51FA "+Xa.length+" / "+t,MT,Xa.length<(t===6?s:t)||Wa))+Ff())}function VM(e){return e.map(a=>[ra(a.species),ze(a.ability),ze(a.item),ze(a.teraType),a.moves.map(fa).join(" / ")].join("\u3000")).join(`
 
 `)}async function MT(){if(!(Wa||!le)){Wa=!0;try{let e=le,a=ye(),t=Number(a.mode.at(-1)),s="team "+[...new Set([...Xa,0,1,2,3,4,5])].slice(0,t).map(M=>M+1).join(""),r=bn(e,!0),i=Mn(_.master,a,2,!0),o=Du.lead(e.enemy.team,e.me.team,a,eo()===2,r),n=!_t&&e.brain==="flash";if(n){let M=[o,...Array.from({length:3},()=>"team "+sr([1,2,3,4,5,6]).slice(0,t).join(""))];xe("Flash \u6B63\u5728\u9009\u62E9\u9996\u53D1");let c=await Iu({state:{foe:e.me.team.map(d=>d.species),mode:a.mode},actions:M.map((d,u)=>({id:String(u),lead:d.slice(5).split("").map(p=>e.enemy.team[p-1].species)}))});if(e!==le||Ee!=="preview")return;o=M[c]}let l=ea(e.b).length;if(!e.b.choose("p1",s)||!e.b.choose("p2",o))throw Error("\u9009\u51FA\u987A\u5E8F\u65E0\u6548");s4(e,a,_.mode,i,n&&Ke?.source==="tokenhub"?"flash":r,eo()),e.cursor=ea(e.b).length,n||(Ke=null),$t=[],Us="",vt=!0;try{await Qf(e,ea(e.b).slice(l),!0)}finally{vt=!1,Ce()}e.b.p1.requestState||await DM()}finally{Wa=!1}}}function cT(e){let a=le.b;return{lines:e,turn:a.turn,effects:Lo(a),sides:a.sides.map((t,s)=>t.active.map(r=>r?{...f7(r,!!s),level:r.level,hp:Rt(r),raw:s?Rt(r)+"%":r.hp+"/"+r.maxhp,status:r.fainted?"fnt":r.status,tera:r.terastallized,boosts:Object.entries(r.boosts).filter(([i,o])=>o).map(([i,o])=>i+(o>0?"+":"")+o).join(" "),effects:Object.keys(r.volatiles).filter(i=>["leechseed","taunt","confusion","substitute","disable","yawn","perishsong","dynamax","encore","ingrain","partiallytrapped","curse","focusenergy","torment","aquaring","magnetrise"].includes(i)).map(i=>i==="dynamax"&&r.gigantamax?"\u8D85\u6781\u5DE8\u5316":ze(i))}:null)),left:a.sides.map(t=>t.pokemonLeft),ai:Ke?{ms:Ke.ms,tokens:Ke.tokens,source:Ke.source}:null}}function GM(e){let a=(i,o,n)=>Ee==="battle"&&le?`data-tip="active" data-side="${o}" data-slot="${n}" tabindex="0" role="button" aria-label="\u67E5\u770B${Je(i.species)}\u8BE6\u7EC6\u4FE1\u606F"`:"",t=(i,o,n)=>{if(!i)return"";let l=[i.tera?"\u592A\u6676\xB7"+ze(i.tera):"",Rd(i.boosts),...i.effects].filter(Boolean),M=i.hp<22?"#fa6349":i.hp<51?"#ffc74a":"#14bf85",c=ie(l.join(" ")).replace(/([^\s]+)([+-][1-6])(?=\s|$)/g,(d,u,p)=>'<span class="stat-'+(p[0]==="+"?"up":"down")+'">'+u+p+"</span>");return`<div data-hud="${o}${n}" class="hud h${o} j${n}" ${a(i,o,n)}><div><strong>${Je(i.species)}</strong> ${i.status?'<mark data-status="'+ie(i.status)+'">'+qe(i.status)+"</mark>":""}<small>${ie(i.raw)}</small></div><div class="bar"><i style="width:${Number(i.hp)}%;background:${M}"></i></div>${rt(c)}</div>`},s=e.sides.map((i,o)=>i.map((n,l)=>n?t(n,o,l)+(n.status!=="fnt"?`<div data-unit="${o}${l}" class="unit u${o} j${l}" ${a(n,o,l)}>${Ba(n,!o)}</div>`:""):"").join("")).join(""),r=e.effects.map(i=>`<span>${["\u6211","\u654C"][i.side]||"\u5168"}${ie(i.slot)} \xB7 ${qe(i.id)}${i.layers>1?"\xD7"+Number(i.layers):""}${i.duration?" "+ie(i.duration)+"T":""}</span>`).join("");return`<div class="field board ${e.sides[0].length>1?"dbl":""}" data-field="${ie(e.effects.map(i=>i.id).join(" "))}">${s}<canvas></canvas></div><div class="effects">${r}</div>`}function ku(e,a){if(e===Ie&&Ee==="battle"&&le){let n=le.view?.foes||le.foes;le.view=a;let l=e.querySelector(".foe-strip");l&&a.foes?.some((M,c)=>M!==n[c])&&(l.innerHTML=Zf(a),l.setAttribute("aria-label","\u67E5\u770B\u5BF9\u624B\u961F\u4F0D\u4E0E\u72B6\u6001\uFF0C\u5269\u4F59"+a.left[1]+"\u53EA"))}let t=e.querySelector(".board"),s=document.createElement("template");s.innerHTML=GM(a);let r=s.content.querySelector(".board");t.dataset.field=r.dataset.field,MM(t,a.effects);for(let n of["00","01","10","11"])for(let l of["unit","hud"]){let M="[data-"+l+'="'+n+'"]',c=t.querySelector(M),d=r.querySelector(M);if(!d){c?.remove();continue}c?c.innerHTML!==d.innerHTML&&c.replaceWith(d):t.insertBefore(d,t.querySelector("canvas"))}e.querySelector(".effects").innerHTML=s.content.querySelector(".effects").innerHTML;let i=e.querySelector(".turn-label"),o=e.querySelector(".left-label");i&&(i.textContent=a.turn?"\u7B2C "+a.turn+" \u56DE\u5408":"\u9996\u53D1\u767B\u573A"),o&&(o.textContent="\u6211 "+a.left[0]+"\u3000\u5BF9\u624B "+a.left[1])}function Kf(e,a,t,s=1/0){return!a.rate()||!a.alive()?Promise.resolve():new Promise((r,i)=>{let o=performance.now(),n=0;function l(M){try{if(!a.alive()||!a.rate()||(a.paused||(n+=Math.max(0,Math.min(100,M-o))*(a.replay?a.rate():Math.min(a.rate(),s))),o=M,t(Math.min(1,n/e)),n>=e))return r();requestAnimationFrame(l)}catch(c){i(c)}}requestAnimationFrame(l)})}function dT(e,a,t){let s=e.getBoundingClientRect(),r=a.getBoundingClientRect(),i=e.classList.contains("dbl"),n=(i?t[1]:t[0])==="0"?-1:1,l=i&&t[0]===t[1],M=n*(l?4:i?10:t[0]==="0"?5:8),c=(t[0]==="0"?-1:1)*(i?5:7),d=document.createElement("b");d.className="dodge-label",d.textContent="\u95EA\u907F\uFF01",d.setAttribute("aria-hidden","true"),d.style.left=100*(r.left+r.width/2-s.left)/s.width+"%",d.style.top=100*(r.top+r.height*(t[0]==="0"?.76:.24)-s.top)/s.height+"%",e.append(d);let u=e.closest(".d"),p=h=>(u?Math.round(h*2)/2:h)+"cqw";return{dir:n,draw(h){let m=Math.min(h/.2,1),L=Math.max(0,(h-.5)*2),g=(1-(1-m)**3)*(1-L*L*(3-2*L));a.style.translate=p(M*g)+" "+p(c*g);let b=p(-M*g*.52)+" "+p(-c*g*.52);a.style.filter=g>.1?"drop-shadow("+b+" 0 #13dceaa8) drop-shadow("+b+" 0 #f4ffff99)":"",d.style.opacity=String(Math.min(1,h*15,(1-h)*7)),d.style.transform="translate(-50%, -50%) scale("+(1+.16*Math.sin(Math.PI*m))+")"},finish:()=>d.remove()}}function uT(e,a){let{kind:t,key:s,ability:r}=a;if(!s)return;let i=a.move&&["move","announce","prepare"].includes(t)?C.moves.get(a.move):null;if(!i&&!r)return;let o=s[0]==="1",n=e.classList.contains("dbl")?s[1]==="0"?" A":" B":"",l=r?a.ended?"\u7279\u6027\u5931\u6548":"\u7279\u6027\u53D1\u52A8":t==="prepare"?"\u84C4\u529B":a.repeat?"\u7B2C "+a.hit+" \u51FB":"",M=document.createElement("div");M.className="field-notice "+(o?"foe":"own"),M.dataset.kind=t,M.setAttribute("aria-hidden","true");let c=(o?"\u5BF9\u65B9":"\u6211\u65B9")+n+(l?" \xB7 "+l:""),d=r&&a.state.sides[s[0]][s[1]]?.species;return r&&(M.dataset.owner=s),M.innerHTML=(i?cM(i):"")+`<span>${ie(c)}</span><b>${i?Ht(i.name):qe(r)}</b>`+(d?`<small>${Je(d)}</small>`:""),e.append(M),M}async function PM(e,a,t){e===Ie&&dr?.hide();let s=a[0],r=a.at(-1).state,i=a.map(y=>y.line).join("\u3000"),{kind:o,key:n}=s,l=e.querySelector(".board"),M=y=>l.querySelector('[data-unit="'+y+'"]'),c=o==="faint"||o==="recall";if(c||ku(e,r),i){let y=e.querySelector(".event");y.dataset.kind=o;let k=y.textContent,A=s.move&&fa(C.moves.get(s.move).name),w=A&&["move","prepare","announce"].includes(o)?i.lastIndexOf(A):-1;if(w>=0){let S=document.createElement("strong");S.textContent=A,y.replaceChildren(i.slice(0,w),S,i.slice(w+A.length))}else y.textContent=i;let v=e.querySelector(".recent");if(v&&k){let S=document.createElement("div");S.textContent=k,v.append(S),v.children.length>3&&v.firstChild.remove()}if(e===Ie){let S=Ie.querySelector(".battle-log-body");S&&(S.textContent+=(S.textContent?`
-`:"")+i,S.scrollTop=S.scrollHeight)}}if(s.quick)return;let d=M(n),u=o==="miss"&&d?dT(l,d,n):null,p=C4(l,a,u?.dir),h=o==="move"||o==="prepare"?Yd(l,s,UM[s.type]):null,m=o==="damage",L=o==="heal",g=o==="form",b=[];if(m||L)for(let y of a){let k=M(y.key),A=e.querySelector('[data-hud="'+y.key+'"]');if(!A)continue;let w=A.querySelector(".bar i"),v=A.querySelector("div > small"),S=parseFloat(w.style.width),D=v.textContent,I=parseInt(D),U=parseInt(y.previousRaw),G=m&&y.delta<0?document.createElement("span"):null;G&&(G.className="lost-hp",w.after(G));let H=k&&y.delta?document.createElement("b"):null;if(H)if(H.className="delta "+o,H.textContent=(y.delta>0?"+":"\u2212")+Math.abs(y.delta)+"%",p){let N=l.getBoundingClientRect(),Y=k.getBoundingClientRect();H.style.left=(Y.left+Y.width/2-N.left)/N.width*100+"%",H.style.top=(Y.top+Y.height*.27-N.top)/N.height*100+"%",l.append(H)}else k.append(H);let Z=N=>{let Y=1-(1-N)**3,ae=S-y.delta*(1-Y);if(w.style.width=ae+"%",G&&(G.style.width=-y.delta*(Y-N*N)+"%"),w.style.background=ae<22?"#fa6349":ae<51?"#ffc74a":"#14bf85",Number.isFinite(U)&&(v.textContent=D.replace(/^\d+/,String(Math.round(U+(I-U)*Y)))),H&&(H.style.translate="0 "+-N*6+"cqw",H.style.opacity=String(Math.min(1,(1-N)*4))),m&&k){let ee=Math.sin(N*Math.PI);k.style.translate=Math.sin(N*24)*ee*1.5+"cqw 0",k.style.filter="brightness("+(1+ee*.8)+")"}};Z(0),b.push({draw:Z,finish:()=>{Z(1),G?.remove(),H?.remove(),k?.removeAttribute("style")}})}m&&s.direct&&rf("impact");let f=s.repeat?325:{move:h?.duration||780,ability:1100,prepare:740,turn:360,result:475,damage:510,heal:560,recall:420,enter:520,faint:630,form:850,miss:720,fail:480,block:510}[o]||550,T=uT(l,s);try{h?.ready&&await h.ready,await Kf(f,t,y=>{let k=Math.sin(Math.PI*y);p?.draw(y);for(let A of b)A.draw(y);if(!(!d&&!h)){if(h){h.draw(y);return}if(c)d.style.opacity=String(1-y*y),d.style.transform=o==="faint"?"translateY("+y*y*54+"%) scaleY("+(1-y*.6)+")":"scale("+(1-y*y)+")",d.style.filter="brightness("+(1+y*2)+")";else if(o==="enter")d.style.transform="scale("+(1-(1-y)**3+.12*k)+")",d.style.filter="brightness("+(1+2*(1-y)**4)+")";else if(u)u.draw(y);else if(["up","down","item","ability","status","heal","block","form"].includes(o)){let A=o==="down"?"#816afa":L?"#44ffab":o==="block"?"#64ebff":"#ffce55";d.style.filter=p?"brightness("+(1+Math.round(k*3)*(g?.6:.08))+")":"brightness("+(1+k*(g?2:.5))+") drop-shadow(0 0 "+k*14+"px "+A+")",g&&(d.style.transform="scale("+(1+k*.18)+")"),(o==="up"||o==="down")&&(d.style.translate="0 "+(o==="up"?-1:1)*k*2+"cqw")}}},o==="ability"?1.65:u?2.4:1/0)}finally{T?.remove(),u?.finish(),p?.finish(),h?.finish(),d?.removeAttribute("style");for(let y of b)y.finish();c&&t.alive()&&ku(e,r)}}async function Qf(e,a,t=!1){ff(e),xM.record(e.b,ye().mode);let s=t?iM(Number(ye().mode.at(-1)),e.b.p1.active.length):e.frames.at(-1),r=a.filter(c=>!c.startsWith("|t:|")),i=Yo(s,r);t&&(e.foes=u4(e.enemy.team));let o=h4(e.foes,i),n={...cT(i.filter(c=>c.kind!=="turn").map(c=>c.line).filter(Boolean)),protocol:r,round:s.turn},l=oM(i),M={rate:()=>M.skip?0:_.speed,alive:()=>le===e&&Ee==="battle"};e.presenting=s,e.view=s,e.working=!0,e.run=M,t?_a("battle"):Ce();try{for(let[c,d]of l.entries()){if(!M.alive()||!M.rate())break;Ie.querySelector(".play-controls progress").value=(c+1)/l.length,await PM(Ie,d,M)}}finally{e.frames.push(n),e.foes=o,e.view=n,e.presenting=null,e.working=!1,e.run=null,le===e&&Jf()}}function jf(e,a){return e.hp==null?"\u672A\u89C1":e.hp?e.slot==null?"\u540E\u6392":a?e.slot?"\u5728\u573A B":"\u5728\u573A A":"\u5728\u573A":"\u5012\u4E0B"}function Zf(e,total){let a=e.foes||le.foes,t=e.sides[1].length>1,s=total??Number(ye().mode.at(-1));return`<span class="foe-count">\u5BF9\u624B<b>${e.left[1]} / ${s}</b></span>`+a.map(r=>{let i=r.slot!=null&&r.hp>0,o=jf(r,t),n=r.hp==null?"":r.hp+"%",l=r.hp&&r.status?qe(r.status):"",M=[Je(r.species),o,n,l].filter(Boolean).join(" \xB7 "),c=r.hp<22?"#fd7961":r.hp<51?"#ffd060":"#63e4ac";return`<span class="foe-slot${i?" live":""}${r.hp===0?" down":""}" title="${M}" aria-label="${M}" role="img">${Ba(r)}${i?"<i>"+(t?r.slot?"B":"A":"\u573A")+"</i>":""}<small${l?' data-status="'+ie(r.status)+'"':""}>${l||(r.hp?n:o)}</small><span class="foe-hp"><span style="width:${r.hp||0}%;background:${c}"></span></span></span>`}).join("")}function Yf(){Xf();let e=le.view,a=(e.foes||le.foes).map((t,s)=>{let r=t.slot==null?null:e.sides[1][t.slot],i=jf(t,e.sides[1].length>1),o=[t.status&&t.hp?qe(t.status):"",t.tera?"\u592A\u6676\xB7"+qe(t.tera):"",r&&r.species!==t.species?"\u5F53\u524D\u5F62\u6001 "+Je(r.species):"",ie(Rd(r?.boosts)),...(r?.effects||[]).map(ie)].filter(Boolean),n=t.hp==null?"\u5C1A\u672A\u767B\u573A":[i,(r||!t.hp?"":"\u4E0A\u6B21 ")+t.hp+"%",...o].join(" \xB7 "),l=C.species.get(r?.species||t.species).types.map(Bs).join(""),M=le.open?le.enemy.team[s]:null;return`<div class="foe-detail${r?" live":""}">${Ba(t)}<div><b>${Je(t.species)}</b> ${l}<small>${n}</small>${M?rt([qe(M.ability),qe(M.item),M.moves.map(Ht).join(" / ")].filter(Boolean).join(" \xB7 ")):""}</div></div>`});ca("\u5BF9\u624B\u961F\u4F0D \xB7 \u5269\u4F59 "+e.left[1]+" \u53EA",(_i().phase==="action"?Hu(Yf):"")+'<div class="foe-list">'+a.join("")+"</div><p>\u540E\u6392\u663E\u793A\u6700\u540E\u4E00\u6B21\u516C\u5F00\u7684\u8840\u91CF\u548C\u72B6\u6001\u3002</p>")}function hT(){let e=le.view||le.presenting||le.frames.at(-1),a=le.run;Ie.innerHTML=`<section class="arena"><header><div>${Me("\u2039<span> \u9000\u51FA</span>",pT,"quit")}${Rk()}</div><b class="turn-label">${e.turn?"\u7B2C "+e.turn+" \u56DE\u5408":"\u9996\u53D1\u767B\u573A"}</b><div class="battle-tools">${CM()}${Me(_.speed?_.speed+"\xD7":"\u8DF3\u8FC7",t=>{_.speed={0:1,1:2,2:4,4:0}[_.speed],Ma(),t.textContent=_.speed?_.speed+"\xD7":"\u8DF3\u8FC7"},"quit speed")}</div></header><button class="foe-strip" aria-haspopup="dialog" aria-label="\u67E5\u770B\u5BF9\u624B\u961F\u4F0D\u4E0E\u72B6\u6001\uFF0C\u5269\u4F59${e.left[1]}\u53EA" ${Ve(Yf)}>${Zf(e)}</button>`+GM(e)+Me('<span class="event" role="status" aria-live="polite">'+ie(a?"":le.b.ended?e.lines.at(-1):"\u8BF7\u9009\u62E9\u4E0B\u4E00\u6B65\u884C\u52A8")+'</span><svg width="20" height="18" viewBox="0 0 20 18" fill="none" aria-label="\u67E5\u770B\u5DF2\u64AD\u6218\u62A5"><path d="M2 2h16v11H9l-4 3v-3H2zM5 6h10M5 9h7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',tf,"caption")+"</section>"+ro((le.b.ended?"":Uu())+'<div id="action"></div>'+sa(Me("\u6211 "+e.left[0]+"\u3000\u5BF9\u624B "+e.left[1],gT,"link left-label",!!a),Me("\u4F24\u5BB3\u5206\u6790",LT,"link",!!a),Me("\u6218\u62A5",tf,"link"),Me("\u266B \u97F3\u4E50",hu,"link song-open"+(ve.playing?" playing":"")))+rT(le,a)+(le.b.ended&&!a?IM():Ff()))+'<aside class="battle-log"><strong>\u5BF9\u6218\u8BB0\u5F55</strong><pre class="battle-log-body"></pre></aside>',document.body.dataset.skin==="b"&&Ie.querySelector(".arena + .wrap").classList.add("arcade-dock"),MM(Ie.querySelector(".board"),e.effects),Jf(),a?(window.scrollY>0&&window.scrollTo(0,0),ma("#action").innerHTML='<div class="play-controls">'+Me("\u6682\u505C",()=>Tu(a,!a.paused),"minor pause-turn")+'<progress value="0" max="1" aria-label="\u672C\u6BB5\u64AD\u653E\u8FDB\u5EA6"></progress>'+Me("\u8DF3\u8FC7\u672C\u6BB5",()=>{a.skip=!0},"minor skip-turn")+'</div><div class="recent"></div>'):$i()}function Tu(e,a){e.paused=a,Ie.querySelector(".board").toggleAttribute("data-paused",a),Ie.querySelector(".pause-turn").textContent=a?"\u7EE7\u7EED":"\u6682\u505C"}function pT(){if(vt)return xe("\u8BF7\u5148\u8DF3\u8FC7\u6F14\u51FA\u6216\u7B49\u5F85\u884C\u52A8\u7ED3\u675F");(le.b.ended||confirm("\u9000\u51FA\u672C\u5C40\u5C06\u5224\u8D1F\uFF0C\u786E\u5B9A\u5417\uFF1F"))&&(le.b.ended||Wf(!1,!1),xM.reset(),le=null,_a("home"))}function mT(e){return(e.round===0?"\u9996\u53D1\u767B\u573A\u3000":"\u7B2C "+(e.round??e.turn)+" \u56DE\u5408\u3000")+(e.ai?e.ai.ms+"ms \xB7 "+(e.ai.tokens??"\u2014")+" tokens":"")+`
+`:"")+i,S.scrollTop=S.scrollHeight)}}if(s.quick)return;let d=M(n),u=o==="miss"&&d?dT(l,d,n):null,p=C4(l,a,u?.dir),h=o==="move"||o==="prepare"?Yd(l,s,UM[s.type]):null,m=o==="damage",L=o==="heal",g=o==="form",b=[];if(m||L)for(let y of a){let k=M(y.key),A=e.querySelector('[data-hud="'+y.key+'"]');if(!A)continue;let w=A.querySelector(".bar i"),v=A.querySelector("div > small"),S=parseFloat(w.style.width),D=v.textContent,I=parseInt(D),U=parseInt(y.previousRaw),G=m&&y.delta<0?document.createElement("span"):null;G&&(G.className="lost-hp",w.after(G));let H=k&&y.delta?document.createElement("b"):null;if(H)if(H.className="delta "+o,H.textContent=(y.delta>0?"+":"\u2212")+Math.abs(y.delta)+"%",p){let N=l.getBoundingClientRect(),Y=k.getBoundingClientRect();H.style.left=(Y.left+Y.width/2-N.left)/N.width*100+"%",H.style.top=(Y.top+Y.height*.27-N.top)/N.height*100+"%",l.append(H)}else k.append(H);let Z=N=>{let Y=1-(1-N)**3,ae=S-y.delta*(1-Y);if(w.style.width=ae+"%",G&&(G.style.width=-y.delta*(Y-N*N)+"%"),w.style.background=ae<22?"#fa6349":ae<51?"#ffc74a":"#14bf85",Number.isFinite(U)&&(v.textContent=D.replace(/^\d+/,String(Math.round(U+(I-U)*Y)))),H&&(H.style.translate="0 "+-N*6+"cqw",H.style.opacity=String(Math.min(1,(1-N)*4))),m&&k){let ee=Math.sin(N*Math.PI);k.style.translate=Math.sin(N*24)*ee*1.5+"cqw 0",k.style.filter="brightness("+(1+ee*.8)+")"}};Z(0),b.push({draw:Z,finish:()=>{Z(1),G?.remove(),H?.remove(),k?.removeAttribute("style")}})}m&&s.direct&&rf("impact");let f=s.repeat?325:{move:h?.duration||780,ability:1100,prepare:740,turn:360,result:475,damage:510,heal:560,recall:420,enter:520,faint:630,form:850,miss:720,fail:480,block:510}[o]||550,T=uT(l,s);try{h?.ready&&await h.ready,await Kf(f,t,y=>{let k=Math.sin(Math.PI*y);p?.draw(y);for(let A of b)A.draw(y);if(!(!d&&!h)){if(h){h.draw(y);return}if(c)d.style.opacity=String(1-y*y),d.style.transform=o==="faint"?"translateY("+y*y*54+"%) scaleY("+(1-y*.6)+")":"scale("+(1-y*y)+")",d.style.filter="brightness("+(1+y*2)+")";else if(o==="enter")d.style.transform="scale("+(1-(1-y)**3+.12*k)+")",d.style.filter="brightness("+(1+2*(1-y)**4)+")";else if(u)u.draw(y);else if(["up","down","item","ability","status","heal","block","form"].includes(o)){let A=o==="down"?"#816afa":L?"#44ffab":o==="block"?"#64ebff":"#ffce55";d.style.filter=p?"brightness("+(1+Math.round(k*3)*(g?.6:.08))+")":"brightness("+(1+k*(g?2:.5))+") drop-shadow(0 0 "+k*14+"px "+A+")",g&&(d.style.transform="scale("+(1+k*.18)+")"),(o==="up"||o==="down")&&(d.style.translate="0 "+(o==="up"?-1:1)*k*2+"cqw")}}},o==="ability"?1.65:u?2.4:1/0)}finally{T?.remove(),u?.finish(),p?.finish(),h?.finish(),d?.removeAttribute("style");for(let y of b)y.finish();c&&t.alive()&&ku(e,r)}}async function Qf(e,a,t=!1){ff(e),xM.record(e.b,ye().mode);let s=t?iM(Number(ye().mode.at(-1)),e.b.p1.active.length):e.frames.at(-1),r=a.filter(c=>!c.startsWith("|t:|")),i=Yo(s,r);t&&(e.foes=u4(e.enemy.team));let o=h4(e.foes,i),n={...cT(i.filter(c=>c.kind!=="turn").map(c=>c.line).filter(Boolean)),protocol:r,round:s.turn},l=oM(i),M={rate:()=>M.skip?0:_.speed,alive:()=>le===e&&Ee==="battle"};e.presenting=s,e.view=s,e.working=!0,e.run=M,t?_a("battle"):Ce();try{for(let[c,d]of l.entries()){if(!M.alive()||!M.rate())break;Ie.querySelector(".play-controls progress").value=(c+1)/l.length,await PM(Ie,d,M)}}finally{if(e.record)(e.record.damageStates??=[]).push(e.b.sides.map(side=>side.active.map(p=>p?{species:p.species.name,hp:p.hp,maxhp:p.maxhp}:null)));e.frames.push(n),e.foes=o,e.view=n,e.presenting=null,e.working=!1,e.run=null,le===e&&Jf()}}function jf(e,a){return e.hp==null?"\u672A\u89C1":e.hp?e.slot==null?"\u540E\u6392":a?e.slot?"\u5728\u573A B":"\u5728\u573A A":"\u5728\u573A":"\u5012\u4E0B"}function Zf(e,total){let a=e.foes||le.foes,t=e.sides[1].length>1,s=total??Number(ye().mode.at(-1));return`<span class="foe-count">\u5BF9\u624B<b>${e.left[1]} / ${s}</b></span>`+a.map(r=>{let i=r.slot!=null&&r.hp>0,o=jf(r,t),n=r.hp==null?"":r.hp+"%",l=r.hp&&r.status?qe(r.status):"",M=[Je(r.species),o,n,l].filter(Boolean).join(" \xB7 "),c=r.hp<22?"#fd7961":r.hp<51?"#ffd060":"#63e4ac";return`<span class="foe-slot${i?" live":""}${r.hp===0?" down":""}" title="${M}" aria-label="${M}" role="img">${Ba(r)}${i?"<i>"+(t?r.slot?"B":"A":"\u573A")+"</i>":""}<small${l?' data-status="'+ie(r.status)+'"':""}>${l||(r.hp?n:o)}</small><span class="foe-hp"><span style="width:${r.hp||0}%;background:${c}"></span></span></span>`}).join("")}function Yf(){Xf();let e=le.view,a=(e.foes||le.foes).map((t,s)=>{let r=t.slot==null?null:e.sides[1][t.slot],i=jf(t,e.sides[1].length>1),o=[t.status&&t.hp?qe(t.status):"",t.tera?"\u592A\u6676\xB7"+qe(t.tera):"",r&&r.species!==t.species?"\u5F53\u524D\u5F62\u6001 "+Je(r.species):"",ie(Rd(r?.boosts)),...(r?.effects||[]).map(ie)].filter(Boolean),n=t.hp==null?"\u5C1A\u672A\u767B\u573A":[i,(r||!t.hp?"":"\u4E0A\u6B21 ")+t.hp+"%",...o].join(" \xB7 "),l=C.species.get(r?.species||t.species).types.map(Bs).join(""),M=le.open?le.enemy.team[s]:null;return`<div class="foe-detail${r?" live":""}">${Ba(t)}<div><b>${Je(t.species)}</b> ${l}<small>${n}</small>${M?rt([qe(M.ability),qe(M.item),M.moves.map(Ht).join(" / ")].filter(Boolean).join(" \xB7 ")):""}</div></div>`});ca("\u5BF9\u624B\u961F\u4F0D \xB7 \u5269\u4F59 "+e.left[1]+" \u53EA",(_i().phase==="action"?Hu(Yf):"")+'<div class="foe-list">'+a.join("")+"</div><p>\u540E\u6392\u663E\u793A\u6700\u540E\u4E00\u6B21\u516C\u5F00\u7684\u8840\u91CF\u548C\u72B6\u6001\u3002</p>")}function hT(){let e=le.view||le.presenting||le.frames.at(-1),a=le.run;Ie.innerHTML=`<section class="arena"><header><div>${Me("\u2039<span> \u9000\u51FA</span>",pT,"quit")}${Rk()}</div><b class="turn-label">${e.turn?"\u7B2C "+e.turn+" \u56DE\u5408":"\u9996\u53D1\u767B\u573A"}</b><div class="battle-tools">${CM()}${Me(_.speed?_.speed+"\xD7":"\u8DF3\u8FC7",t=>{_.speed={0:1,1:2,2:4,4:0}[_.speed],Ma(),t.textContent=_.speed?_.speed+"\xD7":"\u8DF3\u8FC7"},"quit speed")}</div></header><button class="foe-strip" aria-haspopup="dialog" aria-label="\u67E5\u770B\u5BF9\u624B\u961F\u4F0D\u4E0E\u72B6\u6001\uFF0C\u5269\u4F59${e.left[1]}\u53EA" ${Ve(Yf)}>${Zf(e)}</button>`+GM(e)+Me('<span class="event" role="status" aria-live="polite">'+ie(a?"":le.b.ended?e.lines.at(-1):"\u8BF7\u9009\u62E9\u4E0B\u4E00\u6B65\u884C\u52A8")+'</span><svg width="20" height="18" viewBox="0 0 20 18" fill="none" aria-label="\u67E5\u770B\u5DF2\u64AD\u6218\u62A5"><path d="M2 2h16v11H9l-4 3v-3H2zM5 6h10M5 9h7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',tf,"caption")+"</section>"+ro((le.b.ended?"":Uu())+'<div id="action"></div>'+sa(Me("\u6211 "+e.left[0]+"\u3000\u5BF9\u624B "+e.left[1],gT,"link left-label",!!a),Me("\u4F24\u5BB3\u5206\u6790",LT,"link",!!a),Me("\u6218\u62A5",tf,"link"),Me("\u266B \u97F3\u4E50",hu,"link song-open"+(ve.playing?" playing":"")))+rT(le,a)+(le.b.ended&&!a?IM():Ff()))+'<aside class="battle-log"><strong>\u5BF9\u6218\u8BB0\u5F55</strong><pre class="battle-log-body"></pre></aside>',document.body.dataset.skin==="b"&&Ie.querySelector(".arena + .wrap").classList.add("arcade-dock"),MM(Ie.querySelector(".board"),e.effects),Jf(),a?(window.scrollY>0&&window.scrollTo(0,0),ma("#action").innerHTML='<div class="play-controls">'+Me("\u6682\u505C",()=>Tu(a,!a.paused),"minor pause-turn")+'<progress value="0" max="1" aria-label="\u672C\u6BB5\u64AD\u653E\u8FDB\u5EA6"></progress>'+Me("\u8DF3\u8FC7\u672C\u6BB5",()=>{a.skip=!0},"minor skip-turn")+'</div><div class="recent"></div>'):$i()}function Tu(e,a){e.paused=a,Ie.querySelector(".board").toggleAttribute("data-paused",a),Ie.querySelector(".pause-turn").textContent=a?"\u7EE7\u7EED":"\u6682\u505C"}function pT(){if(vt)return xe("\u8BF7\u5148\u8DF3\u8FC7\u6F14\u51FA\u6216\u7B49\u5F85\u884C\u52A8\u7ED3\u675F");(le.b.ended||confirm("\u9000\u51FA\u672C\u5C40\u5C06\u5224\u8D1F\uFF0C\u786E\u5B9A\u5417\uFF1F"))&&(le.b.ended||Wf(!1,!1),xM.reset(),le=null,_a("home"))}function mT(e){return(e.round===0?"\u9996\u53D1\u767B\u573A\u3000":"\u7B2C "+(e.round??e.turn)+" \u56DE\u5408\u3000")+(e.ai?e.ai.ms+"ms \xB7 "+(e.ai.tokens??"\u2014")+" tokens":"")+`
 `+e.lines.join(`
 `)}function Jf(){let e=Ie.querySelector(".battle-log-body");!e||Ee!=="battle"||!le||(e.textContent=le.frames.map(mT).join(`
 

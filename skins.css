@@ -1669,3 +1669,55 @@ body[data-scenery=harbor] .field::before{
   #root .rv-arena .board {max-height:37dvh}
   #root .rv-arena .foe-slot :is(.custom,.pic) {height:26px}
 }
+
+/* Damage is part of the existing turn controls and uses the shared dialog. */
+#root .rv-dock .rv-four {grid-template-columns:1fr 1.2fr 1fr 1fr}
+#root .rv-dock .rv-four button {font-size:clamp(12px,3.5vw,15px);padding-inline:1px}
+#root .rv-dock .rv-damage {background:#116966;color:#ecfffb}
+#root .arcade-dock .rv-damage {background:#164843;color:var(--cyan);box-shadow:inset 0 2px #387673,inset 0 -3px #092c36}
+#modal:has(.rd-panel) {width:min(540px,calc(100vw - 16px));max-width:calc(100vw - 16px)}
+#modal:has(.rd-panel) section {padding:12px;gap:8px;min-width:0}
+.rd-panel,.rd-values {display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.rd-panel {font-variant-numeric:tabular-nums;line-height:1.4;overflow-wrap:anywhere}
+.rd-nav,.rd-pair,.rd-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:stretch}
+.rd-nav {grid-template-columns:1fr 1.15fr 1fr;align-items:center;text-align:center}
+.rd-panel select {width:100%;font-size:16px;min-height:42px;padding:6px 8px}
+.rd-panel button,.rd-panel select {min-width:0}
+#modal .rd-panel button {padding:5px;min-height:39px;font-size:14px}
+.rd-panel small {display:block;color:var(--muted);font-size:12px;line-height:1.4}
+.rd-panel .rd-field {text-align:center;font-weight:700}
+.rd-member {display:grid;gap:2px;align-content:start;background:#edf3ef;border-radius:8px;padding:7px 9px;border-left:4px solid #168a80;font-size:14px}
+.rd-member:last-child {border-color:#de7449}
+.rd-member span {font-size:13px}
+#modal .rd-panel [aria-pressed=true] {background:#116962;color:white}
+.rd-options {grid-template-columns:1fr 1.6fr}
+.rd-options button {border:1px solid var(--stroke)}
+.rd-options button::before {content:"＋ ";opacity:.75}
+.rd-options button[aria-pressed=true]::before {content:"✓ "}
+.rd-move {display:grid;grid-template-columns:1.2fr 1.07fr .88fr;gap:5px;align-items:center;padding:6px 5px;border-top:1px solid var(--stroke);font-size:14px}
+.rd-move>:nth-child(2) {text-align:center}
+.rd-move>:last-child {text-align:right}
+.rd-move .rd-skip {grid-column:2/-1}
+.rd-head {font-size:12px;border:0;padding-block:1px}
+.rd-move .rd-ko {color:#057060}
+.rd-move .rd-roll {color:#9b4b0f}
+.rd-move.rd-alt {border-left:3px solid #b27d25}
+.rd-move.rd-real {background:#d9f6e9;border-left:3px solid #167466}
+.rd-notes {padding-top:4px}
+#modal .rd-caution {margin:0;font-size:12px;color:#985418}
+body[data-skin=b] #modal:has(.rd-panel),body[data-skin=b] #modal:has(.rd-panel) section {
+  background:#101b32;color:#f2f7ff;--muted:#b7cee8;--stroke:#354b69;
+  font-family:IsleMenu,"PingFang SC",sans-serif;border-radius:0
+}
+body[data-skin=b] #modal:has(.rd-panel) section>.row:first-child {background:#101b32}
+body[data-skin=b] #modal .rd-panel :is(button,select,.rd-member) {background:#223454;color:#eff6ff;border-radius:0;box-shadow:inset 0 -3px #0d162c}
+body[data-skin=b] #modal .rd-panel [aria-pressed=true] {color:#032b34;background:#57ebd3;box-shadow:inset 0 -3px #21877d}
+body[data-skin=b] .rd-panel :is(.rd-field,.rd-ko,.rd-member span) {color:#68f6dd}
+body[data-skin=b] .rd-panel :is(.rd-roll,.rd-alt small),body[data-skin=b] #modal .rd-caution {color:#ffda74}
+body[data-skin=b] .rd-panel .rd-real {background:#163e45;border-left-color:#56edd8}
+body[data-skin=b] .rd-panel .rd-head {color:#a6b9d7}
+@media(max-width:380px) {
+  #modal:has(.rd-panel) section {padding:8px}
+  .rd-move {font-size:13px}
+  .rd-panel small {font-size:11px}
+}

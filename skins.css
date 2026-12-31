@@ -1498,3 +1498,144 @@ body[data-skin=b]:not([data-arcade]) .battle-tooltip :is(.tip-note,.tip-muted){c
 body[data-skin=b]:not([data-arcade]) .battle-tooltip .tip-dynamic{background:#144552;color:var(--dd-cyan)!important}
 body[data-skin=b]:not([data-arcade]) .battle-tooltip .tip-unavailable{background:#532339;border:0;color:#ffccd2!important}
 body[data-skin=b]:not([data-arcade]) .battle-tooltip .tip-desc{color:var(--dd-white)!important}
+
+/* 街机指令 · 实战上屏。保留场景画布、精灵、动画和可点击区域的坐标。 */
+html:has(>body[data-skin=b]){background:#080f23;color-scheme:dark}
+body.d[data-skin=b]:not([data-arcade]){
+  background:#080f23;
+  -webkit-text-size-adjust:100%;
+}
+body[data-skin=b] #root[data-page=battle]{
+  background:repeating-linear-gradient(0deg,#ffffff03 0 2px,transparent 2px 4px),#080f23;
+}
+body[data-skin=b] .arena{
+  --af:IsleMenu,"PingFang SC","Microsoft YaHei",monospace;
+  --cut:polygon(0 4px,4px 4px,4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,0 100%);
+  --mint:#56edd8;--gold:#ffda4f;--frost:#f5f7ff;
+  background:#0c142c;border:2px solid #03091b;border-radius:0;
+  box-shadow:0 0 0 1px #384768;clip-path:var(--cut);
+  color:var(--frost);font:15px/1.25 var(--af);
+}
+body[data-skin=b] .arena header{
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  background:#192642;box-shadow:inset 0 2px #425575,inset 0 -2px #0a132a;
+  padding-inline:3px 6px;gap:4px;
+}
+body[data-skin=b] .arena header>div:first-child{min-width:0;gap:3px}
+body[data-skin=b] .arena header :is(button,select){
+  border:0;border-radius:0;font:14px/1.15 var(--af);color:var(--frost);
+  background:#293b5d;box-shadow:inset 0 2px #465d83,inset 0 -3px #101b33;
+  clip-path:var(--cut);
+}
+body[data-skin=b] .arena header .quit:not(.speed){
+  font-size:22px;min-width:31px;padding:0 4px 3px;color:var(--mint)
+}
+body[data-skin=b] .arena header select.scenery{
+  appearance:none;-webkit-appearance:none;text-overflow:ellipsis;field-sizing:content;
+  min-width:0;padding:0 13px 1px 2px;color:#cee0f6;font-size:13px;
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath fill='%2356edd8' d='M0 0h10v2H8v2H6v2H4V4H2V2H0Z'/%3E%3C/svg%3E") right center/10px 6px no-repeat;
+  box-shadow:none;clip-path:none;
+}
+body[data-skin=b] .arena header .scenery option{background:#192642;color:white}
+body[data-skin=b] .arena header .global-mute[aria-pressed=true]{
+  color:#101932;background:var(--gold);box-shadow:inset 0 2px #fff19c,inset 0 -3px #cd8029;
+}
+body[data-skin=b] .arena .turn-label{
+  color:var(--gold);font:17px/1.15 var(--af);white-space:nowrap;
+  text-shadow:1px 2px #080f23;-webkit-text-stroke:.25px;
+}
+body[data-skin=b] .arena button:active:not(:disabled){transform:translateY(1px);filter:brightness(1.18)}
+body[data-skin=b] .arena :is(button,select,.hud):focus-visible{outline:2px solid var(--mint);outline-offset:-3px}
+
+/* 对手队列与我方快捷换人栏使用相同的格距、亮边和状态色。 */
+body[data-skin=b] .arena .foe-strip{
+  background:#0c142c;padding-block:2px 4px;box-shadow:inset 0 -1px #485877;
+  color:#dfeaff;font:12px/1.2 var(--af);
+}
+body[data-skin=b] .arena .foe-count b{color:var(--gold);font:14px/1.25 var(--af)}
+body[data-skin=b] .arena .foe-slot{
+  border-radius:0;clip-path:var(--cut);background:#1b2947;
+  box-shadow:inset 0 2px #405170,inset 0 -2px #132038;
+}
+body[data-skin=b] .arena .foe-slot.live{
+  background:#493348;box-shadow:inset 0 0 0 2px var(--gold);
+}
+body[data-skin=b] .arena .foe-slot i{
+  color:#101932;background:var(--gold);border-radius:0;
+  padding:1px 3px;font:11px/1.1 var(--af);
+}
+body[data-skin=b] .arena .foe-slot small{color:#bdcfe8;font:11px/14px var(--af)}
+body[data-skin=b] .arena .foe-slot.live small{color:#fff}
+body[data-skin=b] .arena .foe-slot small[data-status]{background:#ffce73;color:#141a33}
+body[data-skin=b] .arena .foe-slot.down{background:#131c31;box-shadow:inset 0 2px #2a3650}
+body[data-skin=b] .arena .foe-slot.down small{color:#ff9bad}
+body[data-skin=b] .arena .foe-hp{border-radius:0;background:#080e20}
+
+/* 两侧的血条保留实时掉血差值和异常状态。 */
+body[data-skin=b] .arena .hud{
+  --side:var(--mint);color:var(--frost);background:#111c37;
+  border:2px solid #070e21;border-radius:0;
+  box-shadow:inset 3px 0 var(--side),inset 0 2px #445777,inset 0 -2px #233453,2px 3px #070e2180;
+  font:13px/1.25 var(--af);padding:1.35cqw 1.5cqw 1.4cqw 2.25cqw;
+}
+body[data-skin=b] .arena .hud.h1{--side:var(--gold)}
+body[data-skin=b] .arena .hud strong{
+  color:white;font:clamp(12px,3.86cqw,16px)/1.2 var(--af);
+  -webkit-text-stroke:.2px;letter-spacing:0;word-spacing:0;min-width:0;
+}
+body[data-skin=b] .arena .hud small{color:#d9e7ff;font:clamp(11px,3.55cqw,14px)/1.25 var(--af)}
+body[data-skin=b] .arena .hud>div:first-child>small{color:var(--side);flex-shrink:0}
+body[data-skin=b] .arena .hud .bar{
+  background:#030a1c;border-radius:0;position:relative;padding:2px 2px 2px 21px;
+  height:clamp(11px,3.25cqw,14px);font:11px/1 var(--af);margin-top:.85cqw;
+}
+body[data-skin=b] .arena .hud .bar::before{color:var(--gold);left:3px}
+body[data-skin=b] .arena .hud .bar i{border-radius:0;box-shadow:inset 0 2px #ffffff36}
+body[data-skin=b] .arena .hud .bar::after{
+  content:"";position:absolute;inset:2px 2px 2px 21px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#07152b66 calc(10% - 1px) 10%);
+}
+body[data-skin=b] .arena .hud :is(.stat-up,.stat-down,mark){font:11px/1.3 var(--af);padding:1px 3px}
+body[data-skin=b] .arena .hud .stat-up{background:#164e55;color:#8affeb}
+body[data-skin=b] .arena .hud .stat-down{background:#60293f;color:#ffbbc4}
+body[data-skin=b] .arena .hud mark{flex-shrink:0}
+body[data-skin=b] .arena .dbl .hud{padding:1cqw 1.1cqw 1cqw 1.9cqw}
+body[data-skin=b] .arena :is(.dbl .hud,.hud:has(mark)) strong{font-size:clamp(11px,3.2cqw,14px)}
+body[data-skin=b] .arena .field-notice{border-radius:0;background:#101a32f5;box-shadow:2px 3px #03091baa;clip-path:var(--cut)}
+
+/* 场地、天气和行动提示。 */
+body[data-skin=b] .arena .effects{
+  background:#121e38;box-shadow:inset 0 1px #425777;font:13px/1.2 var(--af);gap:4px;
+}
+body[data-skin=b] .arena .effects span{
+  color:var(--gold);background:#263652;border-radius:0;clip-path:var(--cut);
+  box-shadow:inset 0 2px #435571,inset 0 -2px #0b142c;padding:4px 9px;
+}
+body[data-skin=b] .arena .caption{
+  background:#172541;box-shadow:inset 0 2px #394d72,inset 0 -3px #0c162a;
+}
+body[data-skin=b] .arena .caption::before{
+  border:0;width:10px;height:14px;flex:none;background:var(--gold);
+  clip-path:polygon(0 0,25% 0,25% 14%,50% 14%,50% 29%,75% 29%,75% 43%,100% 43%,100% 57%,75% 57%,75% 71%,50% 71%,50% 86%,25% 86%,25% 100%,0 100%);
+}
+body[data-skin=b] .arena .caption svg{color:var(--mint);shape-rendering:crispEdges}
+body[data-skin=b] .arena .caption .event{font:clamp(14px,3.9vw,17px)/1.4 var(--af);overflow-wrap:anywhere}
+@media(max-width:370px){
+  body[data-skin=b] .arena header{gap:2px;padding-inline:2px 4px}
+  body[data-skin=b] .arena header .battle-tools{gap:3px}
+  body[data-skin=b] .arena header .global-mute{min-height:30px}
+  body[data-skin=b] .arena .turn-label{font-size:14px}
+  body[data-skin=b] .arena header select.scenery{font-size:12px}
+  body[data-skin=b] .arena .hud small{font-size:11px}
+}
+@media (max-width:370px),(max-height:740px){
+  body[data-skin=b] .arena .foe-strip{padding-block:1px 3px}
+  body[data-skin=b] .arena .foe-count b{font-size:12px;white-space:nowrap}
+}
+@media (display-mode:standalone){
+  /* Unobstructed contrast for the iOS status bar, including on scroll. */
+  body.d::before{
+    content:"";position:fixed;z-index:100;pointer-events:none;
+    inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#080f23;
+  }
+}

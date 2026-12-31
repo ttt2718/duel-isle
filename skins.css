@@ -1571,36 +1571,8 @@ body[data-skin=b] .arena .foe-slot.down{background:#131c31;box-shadow:inset 0 2p
 body[data-skin=b] .arena .foe-slot.down small{color:#ff9bad}
 body[data-skin=b] .arena .foe-hp{border-radius:0;background:#080e20}
 
-/* 两侧的血条保留实时掉血差值和异常状态。 */
-body[data-skin=b] .arena .hud{
-  --side:var(--mint);color:var(--frost);background:#111c37;
-  border:2px solid #070e21;border-radius:0;
-  box-shadow:inset 3px 0 var(--side),inset 0 2px #445777,inset 0 -2px #233453,2px 3px #070e2180;
-  font:13px/1.25 var(--af);padding:1.35cqw 1.5cqw 1.4cqw 2.25cqw;
-}
-body[data-skin=b] .arena .hud.h1{--side:var(--gold)}
-body[data-skin=b] .arena .hud strong{
-  color:white;font:clamp(12px,3.86cqw,16px)/1.2 var(--af);
-  -webkit-text-stroke:.2px;letter-spacing:0;word-spacing:0;min-width:0;
-}
-body[data-skin=b] .arena .hud small{color:#d9e7ff;font:clamp(11px,3.55cqw,14px)/1.25 var(--af)}
-body[data-skin=b] .arena .hud>div:first-child>small{color:var(--side);flex-shrink:0}
-body[data-skin=b] .arena .hud .bar{
-  background:#030a1c;border-radius:0;position:relative;padding:2px 2px 2px 21px;
-  height:clamp(11px,3.25cqw,14px);font:11px/1 var(--af);margin-top:.85cqw;
-}
-body[data-skin=b] .arena .hud .bar::before{color:var(--gold);left:3px}
-body[data-skin=b] .arena .hud .bar i{border-radius:0;box-shadow:inset 0 2px #ffffff36}
-body[data-skin=b] .arena .hud .bar::after{
-  content:"";position:absolute;inset:2px 2px 2px 21px;pointer-events:none;
-  background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#07152b66 calc(10% - 1px) 10%);
-}
-body[data-skin=b] .arena .hud :is(.stat-up,.stat-down,mark){font:11px/1.3 var(--af);padding:1px 3px}
-body[data-skin=b] .arena .hud .stat-up{background:#164e55;color:#8affeb}
-body[data-skin=b] .arena .hud .stat-down{background:#60293f;color:#ffbbc4}
-body[data-skin=b] .arena .hud mark{flex-shrink:0}
-body[data-skin=b] .arena .dbl .hud{padding:1cqw 1.1cqw 1cqw 1.9cqw}
-body[data-skin=b] .arena :is(.dbl .hud,.hud:has(mark)) strong{font-size:clamp(11px,3.2cqw,14px)}
+/* Reuse the original HP display, including status chips and damage animation. */
+body[data-skin=b] .arena .hud{font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 body[data-skin=b] .arena .field-notice{border-radius:0;background:#101a32f5;box-shadow:2px 3px #03091baa;clip-path:var(--cut)}
 
 /* 场地、天气和行动提示。 */
@@ -1626,7 +1598,6 @@ body[data-skin=b] .arena .caption .event{font:clamp(14px,3.9vw,17px)/1.4 var(--a
   body[data-skin=b] .arena header .global-mute{min-height:30px}
   body[data-skin=b] .arena .turn-label{font-size:14px}
   body[data-skin=b] .arena header select.scenery{font-size:12px}
-  body[data-skin=b] .arena .hud small{font-size:11px}
 }
 @media (max-width:370px),(max-height:740px){
   body[data-skin=b] .arena .foe-strip{padding-block:1px 3px}
@@ -1638,4 +1609,9 @@ body[data-skin=b] .arena .caption .event{font:clamp(14px,3.9vw,17px)/1.4 var(--a
     content:"";position:fixed;z-index:100;pointer-events:none;
     inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#080f23;
   }
+}
+/* Center the distant beacon between the HUDs. The platforms retain their own camera offset. */
+body[data-scenery=harbor] .field::before{
+  background-size:100% 100%,115% 115%;
+  background-position:var(--pad-x,0px) 0,0 57%;
 }

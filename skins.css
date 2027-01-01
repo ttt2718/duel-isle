@@ -1721,3 +1721,160 @@ body[data-skin=b] .rd-panel .rd-head {color:#a6b9d7}
   .rd-move {font-size:13px}
   .rd-panel small {font-size:11px}
 }
+
+/* Q6v2.1 player advisor. The existing chart and team analysis stay shared. */
+body dialog#modal:has([data-visual]) {
+  width:min(934px,calc(100% - 22px)); max-width:100%; max-height:94dvh;
+  background:#101b33; color:#f1f6ff; border:2px solid #6683b2; border-radius:0;
+}
+body #modal:has([data-visual])>section {padding:12px;gap:9px}
+body #modal:has([data-visual])>section>.row:first-child {background:#0c1429;z-index:8}
+body #modal:has([data-visual]) .position-chart {background:#111f39;color:#eff6ff}
+body #modal:has([data-visual]) [data-advice-status] {font-size:13px;color:#84e5db;margin:0}
+#modal .advice[data-visual] {
+  --muted:#aec2e2;--bright:#69ead9;--sun:#ffdb75;--base:#0c172e;--line:#344d72;
+  display:grid;gap:9px;min-width:0;grid-template-columns:minmax(0,1fr);scroll-margin:54px;
+  font:15px/1.42 var(--dd-font,system-ui);font-variant-numeric:tabular-nums;color:#eef6ff;
+}
+#modal [data-visual] :is(button,summary) {cursor:pointer;touch-action:manipulation}
+#modal [data-visual] button {
+  background:#233755;color:#c1d3ee;border:0;box-shadow:inset 0 -2px #0b142a;
+  padding:6px 8px;min-width:0;min-height:38px;line-height:1.25;
+  border-radius:0;font:inherit;clip-path:none;text-shadow:none;transform:none;
+}
+#modal [data-visual] button:focus-visible, #modal [data-visual] summary:focus-visible {outline:2px solid var(--sun);outline-offset:-3px}
+#modal [data-visual] button:hover {filter:brightness(1.15)}
+#modal [data-visual] small {color:var(--muted);font:13px/1.4 system-ui}
+#modal .av-tabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#modal .av-tabs button {padding:8px 1px;min-height:41px}
+#modal .av-tabs button[aria-pressed=true] {background:#ffda74;color:#1a243d;box-shadow:inset 0 -3px #b5833b;font-weight:bold}
+#modal .av-meta, #modal .av-filters, #modal .av-scale, #modal .av-line {display:flex;align-items:center;gap:9px}
+#modal .av-meta {color:var(--muted);font-size:13px;flex-wrap:wrap;gap:5px 13px}
+#modal .av-meta span:last-child {margin-left:auto;color:var(--bright)}
+#modal .av-filters {overflow-x:auto;gap:5px;scrollbar-width:thin;padding-bottom:2px}
+#modal .av-filters button {white-space:nowrap;flex:none;min-height:34px;font-size:13px;padding:5px 11px}
+#modal .av-filters button[aria-pressed=true] {background:#174550;box-shadow:inset 0 -2px var(--bright);color:var(--bright)}
+#modal .av-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#modal .av-box, #modal .av-event {background:var(--base);border:1px solid var(--line);padding:10px;min-width:0}
+#modal .av-title {display:flex;align-items:center;gap:7px;font-size:17px;line-height:1.4;color:#fff;font-weight:bold}
+#modal .av-title small {margin-left:auto;text-align:right}
+#modal .av-title:before {content:'';display:block;width:4px;height:14px;background:var(--bright);flex:none}
+#modal .av-box>.av-title {padding:0 0 8px}
+#modal .av-rank {display:grid;align-items:center;gap:6px;min-height:47px;padding:5px 6px;background:#1c2b47;grid-template-columns:23px 32px minmax(0,1fr) auto 58px;border-bottom:2px solid #0b1428}
+#modal .av-rank strong, #modal .av-rank small {text-align:right}
+#modal .av-rank strong, #modal .av-pred strong {font:600 14px/1.25 ui-monospace,Consolas,monospace;color:var(--bright)}
+#modal .av-rank small {font-size:12px;font-family:monospace}
+#modal .av-best {background:#3c2c43;box-shadow:inset 4px 0 #ff5269}
+#modal .av-best :is(strong,small,.av-index) {color:var(--sun)}
+#modal .av-index {color:#92aacf;text-align:center;font:14px monospace}
+#modal .av-type {text-align:center;color:var(--ink);font-size:12px;background:#0c1930;padding:3px 0;border-bottom:2px solid}
+#modal .av-pic {display:inline-grid;place-items:center;width:34px;height:34px;vertical-align:middle;overflow:hidden}
+#modal .av-pic :is(.custom,.pic) {position:static;width:100%;height:100%;object-fit:contain;transform:none;image-rendering:pixelated;margin:0}
+#modal .av-tag {display:inline-block;white-space:nowrap;padding:2px 5px;font-size:12px;line-height:1.35;vertical-align:middle}
+#modal .av-rank .av-tag {margin-left:5px}
+#modal .av-tag.gold {color:var(--sun);background:#453542}
+#modal .av-tag.cyan {color:var(--bright);background:#154049}
+#modal .av-note {font:13px/1.55 system-ui;color:var(--muted);padding:4px 1px}
+#modal .av-box .av-note {margin-top:6px}
+#modal .av-pred {min-height:47px;display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:7px}
+#modal .av-line {gap:7px;margin:0 0 4px}
+#modal .av-line small, #modal .av-line strong {color:var(--ink)}
+#modal .av-line strong {margin-left:auto}
+#modal .av-track {height:7px;background:#24385a}
+#modal .av-track i {display:block;height:100%;background:var(--ink);box-shadow:inset 0 -2px #0003}
+#modal [data-visual] summary {list-style:none;padding:9px 3px;color:var(--bright);font-size:14px}
+#modal [data-visual] summary::before {content:'＋ ';color:var(--bright)}
+#modal [data-visual] details[open]>summary::before {content:'− '}
+#modal .av-scale {font-size:13px;color:var(--muted);gap:5px;flex-wrap:wrap}
+#modal .av-scale i {display:inline-block;width:12px;height:12px;background:#b04359}
+#modal .av-scale i+i {background:#228b69}
+#modal .av-scale em {font-style:normal;color:var(--sun)}
+#modal .av-scale span {margin-left:auto}
+#modal .av-scroll {overflow:auto;max-height:45dvh;isolation:isolate;scrollbar-width:thin;scrollbar-color:#7490b8 #0b1629}
+#modal .av-scroll table {border-collapse:separate;border-spacing:2px;width:100%;font-size:14px;line-height:1.2;color:#ecf4ff}
+#modal .av-scroll :is(td,th) {min-width:92px;text-align:center;padding:0;background:var(--base);border:0}
+#modal .av-scroll th {padding:4px;position:sticky;top:0;background:#203253;z-index:2;font-weight:normal}
+#modal .av-scroll th:first-child {min-width:126px;left:0;z-index:1;top:auto;text-align:left;padding-left:8px}
+#modal .av-scroll thead th:first-child {top:0;z-index:3}
+#modal .av-scroll th:not(:first-child) {box-shadow:inset 0 -3px var(--ink)}
+#modal .av-scroll th :is(b,small,span:not(.av-pic)) {display:block;font-size:12px;line-height:1.45}
+#modal .av-scroll th span:not(.av-pic) {color:var(--ink)}
+#modal .av-scroll th .av-pic {height:25px;width:25px}
+#modal .av-scroll button {position:relative;color:#fff;box-shadow:none;width:100%;min-height:46px;font:600 14px monospace;padding:5px 2px}
+#modal .av-scroll button[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--sun)}
+#modal .av-max:before {content:'◆';position:absolute;top:3px;right:4px;font:9px system-ui;color:var(--sun)}
+#modal .av-reading {background:#193957;box-shadow:inset 3px 0 var(--bright);padding:9px 12px;font-size:14px;line-height:1.55}
+#modal .av-reading b, #modal .av-pick b {color:var(--sun)}
+#modal .av-roster {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:8px 0}
+#modal .av-member {display:flex;align-items:center;gap:4px;background:#182945;font-size:13px;padding:3px}
+#modal .av-member small {display:block;font-size:12px}
+#modal .av-member .av-pic {flex:none}
+#modal .av-jump {width:100%;color:var(--bright)}
+#modal .av-event summary {display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px}
+#modal .av-event summary span:not(.av-tag) {color:#fff}
+#modal .av-event summary small {margin-left:auto}
+#modal .av-order {display:grid;gap:4px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+#modal .av-order span {background:#192b49;padding:6px;font-size:14px}
+#modal .av-order b {float:right;color:var(--bright)}
+#modal .av-change {color:var(--sun);margin:4px 0}
+@media(max-width:760px) {
+  #modal .av-grid,#modal .av-order {grid-template-columns:minmax(0,1fr)}
+  body #modal:has([data-visual])>section {gap:7px}
+  #modal .av-tabs button {font-size:14px}
+  #modal .av-box {padding:7px}
+  #modal .av-rank {font-size:14px;grid-template-columns:18px 29px minmax(0,1fr) auto 47px;gap:4px;padding:4px;min-height:44px}
+  #modal .av-rank strong {font-size:13px}
+  #modal .av-scroll :is(td,th) {min-width:78px}
+  #modal .av-scroll th:first-child {min-width:95px;font-size:13px}
+  #modal .av-scroll button {font-size:13px}
+  #modal .av-event summary small {width:100%;margin-left:20px}
+  #modal .av-scale {font-size:12px}
+  #modal .av-pred {min-height:42px}
+  #modal .av-meta {gap:5px 9px}
+  #modal .av-title {font-size:16px}
+}
+#modal .av-duel {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;background:var(--base);padding:5px 10px}
+#modal .av-duel>span {display:grid;align-items:center;gap:2px 8px;grid-template-columns:34px minmax(0,1fr) auto}
+#modal .av-duel .av-pic {grid-row:1/3}
+#modal .av-duel>span>i {grid-column:2/4;height:5px;background:linear-gradient(to right,var(--life) var(--hp),#304262 var(--hp))}
+#modal .av-duel em {color:var(--sun);font-size:13px;font-style:normal}
+#modal .av-duel b {text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#modal .av-focus {font-size:14px;color:var(--bright)}
+#modal .av-focus span {color:var(--muted);font-size:13px}
+#modal .av-pic i {display:none}
+#modal .av-pic:has(.pic) .pic {display:none}
+#modal .av-pic:has(.pic) i {
+ display:grid;place-items:center;width:100%;height:100%;color:var(--badge);background:#0e182e;
+ font:10px/1 monospace;border:1px solid var(--badge);clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)
+}
+#modal .av-scroll .av-pic:has(.pic) {width:34px;height:30px}
+#modal .av-scroll .av-pic:has(.pic) i {font-size:10px}
+#modal .av-line .av-delta {margin-left:auto;color:var(--muted)}
+#modal .av-line .av-delta+strong {margin-left:0}
+#modal .av-filters button span {font:inherit}
+#modal .av-rank .av-pic {width:30px}
+#modal .av-scroll {max-height:min(52dvh,615px)}
+#modal .av-scroll button {min-height:42px}
+#modal .av-scroll th:first-child {max-width:146px}
+@media(max-width:760px) {
+ #modal .av-filters {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+ #modal .av-filters button {width:100%;font-size:13px;padding:4px 0;white-space:normal;min-height:40px}
+ #modal .av-filters button span {display:block;font-size:12px}
+ #modal .av-duel {padding:4px;gap:5px}
+ #modal .av-duel>span {grid-template-columns:26px minmax(0,1fr) auto;gap:2px 4px;font-size:13px}
+ #modal .av-duel em {font-size:12px}
+ #modal .av-duel .av-pic {height:30px;width:26px}
+ #modal .av-duel small {font-size:11px}
+ #modal .av-scroll {max-height:36dvh}
+ #modal .av-scroll button {min-height:44px}
+ #modal .av-scale {gap:4px}
+ #modal .av-scroll th:first-child {max-width:105px}
+ #modal .av-scroll thead th:not(:first-child) {min-width:84px}
+ #modal .av-line .av-delta {font-size:11px;white-space:nowrap}
+}
+@media(max-width:360px){
+ #modal .av-tabs button {font-size:12px}
+ #modal .av-duel .av-pic {display:none}
+ #modal .av-duel>span {grid-template-columns:minmax(0,1fr) auto}
+ #modal .av-duel>span>i {grid-column:1/3}
+}

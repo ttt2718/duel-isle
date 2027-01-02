@@ -112,6 +112,20 @@ body[data-arcade] dialog .fx-mon[data-actor=true]{background:#0a534e}
 body[data-arcade] dialog .fx-mon[data-actor=true] span{color:var(--aaqua)}
 body[data-arcade] .ab-choice {display:flex;align-items:center;gap:8px;min-height:50px}
 body[data-arcade] .ab-choice .ab-icon-check{margin-left:auto}
+body[data-arcade] .tier-foe-box{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;margin-top:4px;padding-top:10px;border-top:2px dashed var(--aline)}
+body[data-arcade] .tier-foe-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px}
+body[data-arcade] .tier-foe-head h3{margin:0;font-size:16px;color:var(--aaqua)}
+body[data-arcade] .tier-foe-head small{font-size:12px}
+body[data-arcade] .tier-foe-box>.tier-foe-scope{margin:0;font-size:12px;line-height:1.4}
+body[data-arcade] .tier-foe-box>small{display:block;font-size:12px;line-height:1.35}
+body[data-arcade] button.tier-foe-choice{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:52px;padding:7px 10px 9px;text-align:left}
+body[data-arcade] .tier-foe-badge{display:inline-grid;place-items:center;min-width:38px;max-width:76px;min-height:32px;padding:3px 6px;background:var(--apanel);color:var(--aaqua);border:2px solid var(--aline);font:14px/1.15 var(--apix);overflow-wrap:anywhere}
+body[data-arcade] .tier-foe-text{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-width:0}
+body[data-arcade] .tier-foe-text b{font:600 15px/1.3 var(--asys);color:var(--aink);overflow-wrap:anywhere}
+body[data-arcade] .tier-foe-text small{font-size:12px;line-height:1.3;color:var(--amuted);overflow-wrap:anywhere}
+body[data-arcade] .tier-foe-count{font:13px/1.2 var(--apix);color:var(--aaqua);white-space:nowrap}
+body[data-arcade] button.tier-foe-choice.sel .tier-foe-text small,body[data-arcade] button.tier-foe-choice.sel .tier-foe-count{color:inherit}
+body[data-arcade] button.tier-foe-choice:disabled .tier-foe-count{color:var(--amuted)}
 body[data-arcade] .ab-scene{display:flex;align-items:center;gap:10px}
 body[data-arcade] .ab-scene select{flex:1}
 body[data-arcade] .ab-live{background:#0c1631;color:var(--amuted);padding:12px}
